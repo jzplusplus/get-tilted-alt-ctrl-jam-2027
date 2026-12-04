@@ -1,0 +1,171 @@
+[gd_scene format=3 uid="uid://cyqfo8l1rerng"]
+
+[ext_resource type="PackedScene" uid="uid://bqiylo08iuqk4" path="res://nodes/random_gravity_area/random_gravity_area.tscn" id="2_7hcs8"]
+[ext_resource type="PackedScene" uid="uid://1ggog1u2mykf" path="res://nodes/play_button/play_button.tscn" id="2_sb6w7"]
+[ext_resource type="PackedScene" uid="uid://byyoscb8km3nu" path="res://nodes/cursor/cursor.tscn" id="3_7hcs8"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_7hcs8"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_vfskp"]
+normal = Vector2(0, 1)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_sb6w7"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_yj20m"]
+normal = Vector2(-1, 0)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fn5af"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xhf6x"]
+size = Vector2(688, 140)
+
+[sub_resource type="LabelSettings" id="LabelSettings_7hcs8"]
+font_size = 128
+stacked_outline_count = 6
+stacked_outline_0/size = 16
+stacked_outline_1/size = 320
+stacked_outline_1/color = Color(1, 0, 0, 1)
+stacked_outline_2/size = 320
+stacked_outline_2/color = Color(1, 0, 0.57254905, 1)
+stacked_outline_3/size = 320
+stacked_outline_3/color = Color(1, 0, 1, 1)
+stacked_outline_4/size = 320
+stacked_outline_4/color = Color(1, 0.5372549, 1, 1)
+stacked_outline_5/size = 320
+stacked_outline_5/color = Color(1, 0.7647059, 1, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fn5af"]
+size = Vector2(912, 56)
+
+[node name="MainMenu" type="Node2D" unique_id=730603789]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1592089799]
+layer = -1
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=27466106]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="RandomGravityArea" parent="." unique_id=1800401596 instance=ExtResource("2_7hcs8")]
+visible = false
+position = Vector2(599, 286)
+collision_layer = 5
+collision_mask = 5
+input_pickable = false
+
+[node name="Bounds" type="StaticBody2D" parent="." unique_id=1858981162]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bounds" unique_id=709793310]
+position = Vector2(67, 649)
+shape = SubResource("WorldBoundaryShape2D_7hcs8")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Bounds" unique_id=2063066509]
+shape = SubResource("WorldBoundaryShape2D_vfskp")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Bounds" unique_id=1877599192]
+shape = SubResource("WorldBoundaryShape2D_sb6w7")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Bounds" unique_id=2034682905]
+position = Vector2(1152, 383)
+shape = SubResource("WorldBoundaryShape2D_yj20m")
+
+[node name="Title" type="DampedSpringJoint2D" parent="." unique_id=841319453]
+position = Vector2(592, 248)
+node_a = NodePath("Pin")
+node_b = NodePath("Body")
+
+[node name="Pin" type="StaticBody2D" parent="Title" unique_id=22174456]
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Title/Pin" unique_id=1517384893]
+shape = SubResource("CircleShape2D_fn5af")
+
+[node name="Body" type="RigidBody2D" parent="Title" unique_id=1869403564]
+collision_layer = 4
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Title/Body" unique_id=460044556]
+shape = SubResource("RectangleShape2D_xhf6x")
+
+[node name="Label" type="Label" parent="Title/Body" unique_id=751618940]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -282.0
+offset_top = -87.0
+offset_right = 283.0
+offset_bottom = 88.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_rotation = -0.06981317
+accessibility_name = "Title Label"
+accessibility_description = "Love Games"
+text = "♥GAMES"
+label_settings = SubResource("LabelSettings_7hcs8")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Authors" type="DampedSpringJoint2D" parent="." unique_id=617762027]
+position = Vector2(670, 340)
+node_a = NodePath("Pin")
+node_b = NodePath("Body")
+
+[node name="Pin" type="StaticBody2D" parent="Authors" unique_id=1159581152]
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Authors/Pin" unique_id=2049532854]
+shape = SubResource("CircleShape2D_fn5af")
+
+[node name="Body" type="RigidBody2D" parent="Authors" unique_id=1461949640]
+collision_layer = 4
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Authors/Body" unique_id=687293878]
+shape = SubResource("RectangleShape2D_fn5af")
+
+[node name="Label" type="Label" parent="Authors/Body" unique_id=353212828]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -282.5
+offset_top = -12.0
+offset_right = 282.5
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_rotation = 0.10646509
+text = "by jzplusplus, meena, kyle, and qntnt"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Play" type="DampedSpringJoint2D" parent="." unique_id=1137276872]
+position = Vector2(461, 430)
+node_a = NodePath("Pin")
+node_b = NodePath("PlayButton")
+
+[node name="Pin" type="StaticBody2D" parent="Play" unique_id=1507240564]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Play/Pin" unique_id=120560486]
+shape = SubResource("CircleShape2D_fn5af")
+
+[node name="PlayButton" parent="Play" unique_id=793759497 instance=ExtResource("2_sb6w7")]
+collision_layer = 4
+collision_mask = 5
+
+[node name="Cursor" parent="." unique_id=847940807 instance=ExtResource("3_7hcs8")]
+position = Vector2(85, 66)
+collision_mask = 1
+lock_rotation = true

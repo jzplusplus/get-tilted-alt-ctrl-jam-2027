@@ -1,0 +1,16 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://cdc08o0ke0php"
+valid=false
+
+[deps]
+
+source_file="res://third_party/Peaberry-Font-v2.0/Peaberry Bitmap Fonts/6. GoldPeaberry/GoldPeaberry.fnt (BMFont Text)/GoldPeaberry.fnt"
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

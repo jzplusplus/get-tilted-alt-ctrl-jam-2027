@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bck0qppba4nfb"]
+
+[node name="KissingScene" type="Node2D" unique_id=675699212]
+
+[node name="Label" type="Label" parent="." unique_id=1777985467]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "KISSING SCENE"

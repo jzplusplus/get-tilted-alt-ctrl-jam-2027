@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bqiylo08iuqk4"]
+
+[ext_resource type="Script" uid="uid://c2u8jp863bgoy" path="res://nodes/random_gravity_area/random_gravity_area.gd" id="1_v6gpr"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xhf6x"]
+radius = 1000.0
+
+[node name="RandomGravityArea" type="Area2D" unique_id=1800401596]
+gravity_space_override = 3
+script = ExtResource("1_v6gpr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1876305355]
+shape = SubResource("CircleShape2D_xhf6x")
+
+[node name="Timer" type="Timer" parent="." unique_id=2118440432]
+wait_time = 2.0
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

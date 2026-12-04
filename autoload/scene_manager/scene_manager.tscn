@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://rfrcodqgc76h"]
+
+[ext_resource type="Script" uid="uid://bium3di87lofs" path="res://autoload/scene_manager/scene_manager.gd" id="1_083xy"]
+
+[node name="SceneManager" type="Control" unique_id=563330413]
+process_mode = 3
+top_level = true
+z_index = 4096
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_083xy")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=53298081]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0, 1, 1)
