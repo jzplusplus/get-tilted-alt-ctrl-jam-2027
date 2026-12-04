@@ -3,7 +3,13 @@ extends RigidBody2D
 @export var damping := 0.1
 @export var speed := 1
 
+var texture_normal := preload("res://resources/sprites/cursor_pointer_normal.ase_layer_tex")
+var texture_pressed := preload("res://resources/sprites/cursor_pointer_pressed.ase_layer_tex")
+
 var mouse_velocity := Vector2.ZERO
+
+func _ready() -> void:
+	$Sprite2D.texture = texture_normal
 
 func _physics_process(delta: float) -> void:
 	var sim_mouse_vel := Input.get_vector(&"move_left", &"move_right", &"move_up", &"move_down")
@@ -14,6 +20,11 @@ func _physics_process(delta: float) -> void:
 	linear_velocity = linear_velocity * (1.0 - damping)
 
 func _unhandled_input(event: InputEvent) -> void:
+	if Input.is_action_pressed(&"button_a") || Input.is_action_pressed(&"button_b"):
+		$Sprite2D.texture = texture_pressed
+	else:
+		$Sprite2D.texture = texture_normal
+	
 	if event.is_action_pressed(&"button_a"):
 		for body in $Area2D.get_overlapping_bodies():
 			if body.has_method("button_a_clicked"):

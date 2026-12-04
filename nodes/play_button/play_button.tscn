@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://dbk5h04s6luw6" path="res://nodes/play_button/play_button.gd" id="1_v1i4x"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vfskp"]
-size = Vector2(162, 96)
+size = Vector2(148, 58)
 
 [node name="PlayButton" type="RigidBody2D" unique_id=793759497]
 input_pickable = true

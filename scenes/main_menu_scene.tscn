@@ -18,7 +18,7 @@ normal = Vector2(-1, 0)
 [sub_resource type="CircleShape2D" id="CircleShape2D_fn5af"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xhf6x"]
-size = Vector2(688, 140)
+size = Vector2(688, 136)
 
 [sub_resource type="LabelSettings" id="LabelSettings_7hcs8"]
 font_size = 128
@@ -36,7 +36,7 @@ stacked_outline_5/size = 320
 stacked_outline_5/color = Color(1, 0.7647059, 1, 1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fn5af"]
-size = Vector2(912, 56)
+size = Vector2(1052, 38)
 
 [node name="MainMenu" type="Node2D" unique_id=730603789]
 
@@ -126,6 +126,7 @@ collision_mask = 0
 shape = SubResource("CircleShape2D_fn5af")
 
 [node name="Body" type="RigidBody2D" parent="Authors" unique_id=1461949640]
+position = Vector2(-100, 12)
 collision_layer = 4
 collision_mask = 5
 
@@ -145,7 +146,7 @@ offset_bottom = 12.0
 grow_horizontal = 2
 grow_vertical = 2
 offset_transform_rotation = 0.10646509
-text = "by jzplusplus, meena, kyle, and qntnt"
+text = "by jzplusplus, toomanyteeth, zig, and qntnt"
 horizontal_alignment = 1
 vertical_alignment = 1
 
