@@ -2,9 +2,9 @@ extends RigidBody2D
 
 @export var damping := 0.1
 @export var speed := 1
-
-var texture_normal := preload("res://resources/sprites/cursor_pointer_normal.ase_layer_tex")
-var texture_pressed := preload("res://resources/sprites/cursor_pointer_pressed.ase_layer_tex")
+ 
+var texture_normal: Texture2D = preload("res://resources/sprites/cursor_pointer_normal.png")
+var texture_pressed: Texture2D = preload("res://resources/sprites/cursor_pointer_pressed.png")
 
 var mouse_velocity := Vector2.ZERO
 

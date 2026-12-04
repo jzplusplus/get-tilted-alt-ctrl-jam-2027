@@ -3,12 +3,11 @@
 importer="aseprite_wizard.plugin.static-texture-split"
 type="PackedDataContainer"
 uid="uid://57h72bpe7n2f"
-path="res://.godot/imported/cursor_pointer.aseprite-9202310b14b5962088792c3e1f569d80.res"
+valid=false
 
 [deps]
 
 source_file="res://resources/sprites/cursor_pointer.aseprite"
-dest_files=["res://.godot/imported/cursor_pointer.aseprite-9202310b14b5962088792c3e1f569d80.res"]
 
 [params]
 
