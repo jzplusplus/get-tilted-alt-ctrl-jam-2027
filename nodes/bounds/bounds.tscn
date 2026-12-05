@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://ba7igbrxk7ftv"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_7hcs8"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_vfskp"]
+normal = Vector2(0, 1)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_sb6w7"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_yj20m"]
+normal = Vector2(-1, 0)
+
+[node name="Bounds" type="StaticBody2D" unique_id=1223948881]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1118999412]
+position = Vector2(67, 649)
+shape = SubResource("WorldBoundaryShape2D_7hcs8")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=2113629239]
+shape = SubResource("WorldBoundaryShape2D_vfskp")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="." unique_id=1086422220]
+shape = SubResource("WorldBoundaryShape2D_sb6w7")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="." unique_id=676790118]
+position = Vector2(1152, 383)
+shape = SubResource("WorldBoundaryShape2D_yj20m")

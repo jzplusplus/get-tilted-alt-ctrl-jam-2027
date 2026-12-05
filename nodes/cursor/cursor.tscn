@@ -6,7 +6,6 @@
 
 [node name="Cursor" type="RigidBody2D" unique_id=847940807]
 collision_layer = 2
-collision_mask = 0
 gravity_scale = 0.0
 script = ExtResource("1_rgg81")
 
