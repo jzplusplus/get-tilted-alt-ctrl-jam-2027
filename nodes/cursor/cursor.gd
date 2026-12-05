@@ -1,7 +1,7 @@
 extends RigidBody2D
 
 @export var damping := 0.1
-@export var speed := 1
+@export var speed := 10
  
 @export var texture_normal: Texture2D = preload("res://resources/sprites/cursor_pointer_normal.png")
 @export var texture_pressed: Texture2D = preload("res://resources/sprites/cursor_pointer_pressed.png")
