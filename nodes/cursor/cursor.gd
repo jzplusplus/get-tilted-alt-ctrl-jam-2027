@@ -8,6 +8,8 @@ extends RigidBody2D
 
 var mouse_velocity := Vector2.ZERO
 
+var pressed_sfx: AudioStream = preload("res://resources/audio/sfx/tap.wav")
+
 func _ready() -> void:
 	$Sprite2D.texture = texture_normal
 
@@ -30,15 +32,18 @@ func _process(delta: float) -> void:
 	if Input.is_action_pressed(&"button_a"):
 		for body in $Area2D.get_overlapping_bodies():
 			if body.has_method("button_a_clicked"):
-				body.button_a_clicked()
+				if body.button_a_clicked():
+					return
 		for area in $Area2D.get_overlapping_areas():
 			if area.has_method("button_a_clicked"):
-				area.button_a_clicked()
+				if area.button_a_clicked():
+					return
 	elif Input.is_action_pressed(&"button_b"):
 		for body in $Area2D.get_overlapping_bodies():
 			if body.has_method("button_b_clicked"):
-				body.button_b_clicked()
+				if body.button_b_clicked():
+					return
 		for area in $Area2D.get_overlapping_areas():
 			if area.has_method("button_b_clicked"):
-				area.button_b_clicked()
-			
+				if area.button_b_clicked():
+					return

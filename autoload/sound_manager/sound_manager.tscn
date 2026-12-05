@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cghmwxgiu83ur"]
+
+[ext_resource type="Script" uid="uid://depim8ud32ley" path="res://autoload/sound_manager/sound_manager.gd" id="1_55nj1"]
+
+[node name="SoundManager" type="Node2D" unique_id=2138873001]
+process_mode = 3
+script = ExtResource("1_55nj1")
+
+[node name="MusicPlayerA" type="AudioStreamPlayer" parent="." unique_id=2014937297]
+volume_db = -80.0
+autoplay = true
+bus = &"Music"
+
+[node name="MusicPlayerB" type="AudioStreamPlayer" parent="." unique_id=466984819]
+volume_db = -80.0
+autoplay = true
+bus = &"Music"
+
+[node name="SFXPlayers" type="Node2D" parent="." unique_id=1056445480]

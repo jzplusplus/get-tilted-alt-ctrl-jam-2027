@@ -1,0 +1,14 @@
+[remap]
+
+importer="aseprite_wizard.plugin.static-texture-split-layer"
+type="PortableCompressedTexture2D"
+uid="uid://bhfqu8gsmelcb"
+path="res://.godot/imported/cursor_pointer_normal.ase_layer_tex-4f52f3b7629e540fa41b5a0f476a0c81.res"
+
+[deps]
+
+source_file="res://resources/sprites/cursor_pointer_normal.ase_layer_tex"
+dest_files=["res://.godot/imported/cursor_pointer_normal.ase_layer_tex-4f52f3b7629e540fa41b5a0f476a0c81.res"]
+
+[params]
+
