@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://byyoscb8km3nu"]
 
 [ext_resource type="Script" uid="uid://0fwo37v25yfl" path="res://nodes/cursor/cursor.gd" id="1_rgg81"]
-[ext_resource type="Texture2D" uid="uid://wj3g1osixq61" path="res://resources/sprites/cursor_pointer_pressed.ase_layer_tex" id="2_f64j2"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_vfskp"]
 
@@ -24,4 +23,3 @@ shape = SubResource("CircleShape2D_vfskp")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1881729868]
 position = Vector2(21, 21)
 scale = Vector2(2, 2)
-texture = ExtResource("2_f64j2")

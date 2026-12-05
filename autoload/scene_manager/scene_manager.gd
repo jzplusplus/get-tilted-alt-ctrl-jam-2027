@@ -4,6 +4,7 @@ extends Control
 
 func _ready() -> void:
 	color_rect.modulate = Color.WHITE
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	fade_out()
 
 func change_scene(path: String) -> void:
