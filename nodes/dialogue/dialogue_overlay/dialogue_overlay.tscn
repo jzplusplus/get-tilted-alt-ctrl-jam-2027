@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://cpns50rfkroef"]
+
+[ext_resource type="Script" uid="uid://dw88l1okg5dv0" path="res://nodes/dialogue/dialogue_overlay/dialogue_overlay.gd" id="1_fyd3q"]
+[ext_resource type="Resource" uid="uid://db0fidti5rmo4" path="res://scenes/phone_call_scene/phone_call.dialogue" id="2_veubn"]
+[ext_resource type="Theme" uid="uid://bumvl8eswrm1i" path="res://ui/main_theme.tres" id="3_7pqeh"]
+[ext_resource type="Script" uid="uid://g32um0mltv5d" path="res://addons/dialogue_manager/nodes/dialogue_label/dialogue_label.gd" id="3_a36ws"]
+[ext_resource type="PackedScene" uid="uid://byyoscb8km3nu" path="res://nodes/cursor/cursor.tscn" id="5_balvb"]
+[ext_resource type="PackedScene" uid="uid://ba7igbrxk7ftv" path="res://nodes/bounds/bounds.tscn" id="6_ujoka"]
+[ext_resource type="Texture2D" uid="uid://jg0k6hb3xucn" path="res://resources/sprites/face0.png" id="7_ab47k"]
+
+[node name="DialogueOverlay" type="Node2D" unique_id=2080183496]
+script = ExtResource("1_fyd3q")
+dialogue = ExtResource("2_veubn")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1208201059]
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer" unique_id=2143114784]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MarginContainer" unique_id=1726120719]
+layout_mode = 2
+alignment = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=458622063]
+layout_mode = 2
+alignment = 1
+
+[node name="DialogueLabel" type="RichTextLabel" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=349397822]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("3_7pqeh")
+bbcode_enabled = true
+text = "
+"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+script = ExtResource("3_a36ws")
+skip_action = &"ui_confirm"
+skip_pause_at_abbreviations = PackedStringArray("Mr", "Mrs", "Ms", "Dr", "etc", "eg", "ex")
+metadata/_custom_type_script = "uid://g32um0mltv5d"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=902771135]
+position = Vector2(535, 306)
+texture = ExtResource("7_ab47k")
+
+[node name="Responses" type="Node2D" parent="." unique_id=406279878]
+
+[node name="Cursor" parent="." unique_id=847940807 instance=ExtResource("5_balvb")]
+
+[node name="Bounds" parent="." unique_id=1223948881 instance=ExtResource("6_ujoka")]

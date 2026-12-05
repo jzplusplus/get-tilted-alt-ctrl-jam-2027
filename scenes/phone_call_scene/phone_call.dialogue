@@ -1,11 +1,13 @@
 ~ start
-Nathan: [[Hi|Hello|Howdy]], this is some dialogue.
-Nathan: Here are some choices.
-- First one
-	Nathan: You picked the first one.
-- Second one
-	Nathan: You picked the second one.
-- Start again => start
-- End the conversation => END
-Nathan: For more information see the online documentation.
+Cutie: [[So... want|Want]] to hang out sometime?
+- [#size=2.0] [fade]Uhh...[/fade]
+	Cutie: [#mood=tired] Are you ok...? I'm asking you something.
+	=> start
+- [#size=1.5] [pulse]Maybe! I'm pretty busy.[/pulse]
+	Cutie: [#mood=tired] Ok... well I can work with that.
+- [rainbow]Ya, let's![/rainbow]
+	Cutie: Yayayay!
+- [#size=1.5] [shake]No.[/shake]
+	Cutie: [#mood=angry] I won't take no for an answer.
+	=> start
 => END

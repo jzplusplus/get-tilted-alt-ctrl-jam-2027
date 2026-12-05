@@ -21,16 +21,18 @@ func _physics_process(delta: float) -> void:
 	linear_velocity += delta * mouse_velocity * speed
 	linear_velocity = linear_velocity * (1.0 - damping)
 	
-func _process(delta: float) -> void:
-	if Input.is_action_just_pressed(&"button_a") || Input.is_action_just_pressed(&"button_b"):
+func _process(_delta: float) -> void:
+	if Input.is_action_pressed(&"button_a") || Input.is_action_pressed(&"button_b"):
 		$Sprite2D.texture = texture_pressed
-		SoundManager.play_sfx(pressed_sfx, global_position)
 	else:
 		$Sprite2D.texture = texture_normal
 	
+	if Input.is_action_just_pressed(&"button_a") || Input.is_action_just_pressed(&"button_b"):
+		SoundManager.play_sfx(pressed_sfx, global_position)
+	
 	mouse_velocity = Input.get_last_mouse_velocity()
 	
-	if Input.is_action_pressed(&"button_a"):
+	if Input.is_action_just_pressed(&"button_a"):
 		for body in $Area2D.get_overlapping_bodies():
 			if body.has_method("button_a_clicked"):
 				if body.button_a_clicked():
@@ -39,7 +41,7 @@ func _process(delta: float) -> void:
 			if area.has_method("button_a_clicked"):
 				if area.button_a_clicked():
 					return
-	elif Input.is_action_pressed(&"button_b"):
+	elif Input.is_action_just_pressed(&"button_b"):
 		for body in $Area2D.get_overlapping_bodies():
 			if body.has_method("button_b_clicked"):
 				if body.button_b_clicked():

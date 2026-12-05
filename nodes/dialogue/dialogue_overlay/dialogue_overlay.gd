@@ -1,0 +1,80 @@
+extends Node2D
+
+@export var dialogue: DialogueResource
+@export var margin := 200
+@export var next_scene: PackedScene
+
+@onready var dialogue_label: DialogueLabel = $CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/DialogueLabel
+
+var curr_line: DialogueLine = null
+var dialogue_response_body_scene: PackedScene = preload("res://nodes/dialogue/dialogue_response_body_2d/dialogue_response_body_2d.tscn")
+
+@export var characters := {
+	'Cutie': {
+		'default': preload("res://resources/sprites/face0.png"),
+		'tired': preload("res://resources/sprites/face2.png"),
+		'angry': preload("res://resources/sprites/face4.png"),
+	}
+}
+
+func _ready() -> void:
+	DialogueManager.dialogue_ended.connect(_go_to_next_scene)
+	curr_line = await DialogueManager.get_next_dialogue_line(dialogue)
+	_set_dialogue_line(curr_line)
+
+func _process(_delta: float) -> void:
+	if !(Input.is_action_just_pressed(&"button_a") || Input.is_action_just_pressed(&"button_b")):
+		return
+	if dialogue_label.is_typing:
+		dialogue_label.skip_typing()
+		return
+	if curr_line.responses.is_empty():
+		curr_line = await DialogueManager.get_next_dialogue_line(dialogue, curr_line.next_id)
+		if curr_line:
+			await _set_dialogue_line(curr_line)
+		
+func go_to_next_scene() -> void:
+	await SceneManager.change_scene(next_scene.resource_path)
+
+func _go_to_next_scene(_resource: DialogueResource) -> void:
+	assert(next_scene, 'next_scene must exist!')
+	await SceneManager.change_scene(next_scene.resource_path)
+
+func _set_dialogue_line(line: DialogueLine) -> void:
+	for child in $Responses.get_children():
+		child.queue_free()
+		
+	dialogue_label.dialogue_line = line
+	_set_character()
+	dialogue_label.type_out()
+	await dialogue_label.finished_typing
+	await get_tree().create_timer(0.5).timeout
+	
+	for response in line.responses:
+		if response is DialogueResponse:
+			_spawn_response(response)
+			await get_tree().create_timer(0.2).timeout
+
+func _set_character() -> void:
+	var curr_character = characters.get(curr_line.character, 'Cutie')
+	var mood := 'default'
+	if curr_line.has_tag('mood'):
+		mood = curr_line.get_tag_value('mood')
+	var texture: Texture2D = curr_character.get(mood, preload("res://resources/sprites/face0.png"))
+	$Sprite2D.texture = texture
+	
+
+func _spawn_response(response: DialogueResponse) -> void:
+	var node: DialogueResponseBody2D = dialogue_response_body_scene.instantiate()
+	node.dialogue_response = response
+	node.global_position = _random_screen_position()
+	$Responses.add_child(node)
+	node.clicked.connect(_on_response_clicked)
+
+func _on_response_clicked(response: DialogueResponse) -> void:
+	curr_line = await DialogueManager.get_next_dialogue_line(dialogue, response.next_id)
+	_set_dialogue_line(curr_line)
+
+func _random_screen_position() -> Vector2:
+	var screen_size := get_viewport().get_window().size
+	return Vector2(randf_range(margin, screen_size.x - margin), randf_range(margin, screen_size.y - margin)) * 0.75
