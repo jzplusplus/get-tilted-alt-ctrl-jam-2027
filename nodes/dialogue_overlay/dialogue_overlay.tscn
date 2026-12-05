@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cpns50rfkroef"]
+
+[ext_resource type="Script" uid="uid://dw88l1okg5dv0" path="res://nodes/dialogue_overlay/dialogue_overlay.gd" id="1_fyd3q"]
+
+[node name="DialogueOverlay" type="Node2D" unique_id=2080183496]
+script = ExtResource("1_fyd3q")

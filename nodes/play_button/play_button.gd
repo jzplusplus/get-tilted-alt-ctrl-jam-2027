@@ -9,4 +9,4 @@ func button_b_clicked() -> bool:
 	return true
 
 func clicked() -> void:
-	SceneManager.change_scene("res://scenes/kissing_scene.tscn")
+	SceneManager.change_scene("res://scenes/phone_call_scene/phone_call_scene.tscn")
