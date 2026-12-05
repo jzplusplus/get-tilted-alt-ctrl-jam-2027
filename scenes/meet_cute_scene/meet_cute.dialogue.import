@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cl3l362eq8t78"
+path="res://.godot/imported/meet_cute.dialogue-1ed96967e886fd1857b2a7f0b4bd4042.tres"
+
+[deps]
+
+source_file="res://scenes/meet_cute_scene/meet_cute.dialogue"
+dest_files=["res://.godot/imported/meet_cute.dialogue-1ed96967e886fd1857b2a7f0b4bd4042.tres"]
+
+[params]
+
+defaults=true

@@ -9,11 +9,20 @@ extends Node2D
 var curr_line: DialogueLine = null
 var dialogue_response_body_scene: PackedScene = preload("res://nodes/dialogue/dialogue_response_body_2d/dialogue_response_body_2d.tscn")
 
+var next_line_locked := false
+
 @export var characters := {
 	'Cutie': {
-		'default': preload("res://resources/sprites/face0.png"),
-		'tired': preload("res://resources/sprites/face2.png"),
-		'angry': preload("res://resources/sprites/face4.png"),
+		'default': preload("uid://jg0k6hb3xucn"),
+		'tired': preload("uid://ddw6ibfreuquw"),
+		'angry': preload("uid://vmpfmjejwy6i"),
+		'skeptical': preload("uid://dauj65eqtibnd"),
+		'bloodshot': preload("uid://crsmhnvk2kcft"),
+	},
+	'Player': {
+		'default': preload("uid://bdhoe6clgyjpt"),
+		'tired': preload("uid://ijfmhhf5b34p"),
+		'angry': preload("uid://bifpptby62qxr"),
 	}
 }
 
@@ -28,7 +37,7 @@ func _process(_delta: float) -> void:
 	if dialogue_label.is_typing:
 		dialogue_label.skip_typing()
 		return
-	if curr_line.responses.is_empty():
+	if curr_line.responses.is_empty() && !next_line_locked:
 		curr_line = await DialogueManager.get_next_dialogue_line(dialogue, curr_line.next_id)
 		if curr_line:
 			await _set_dialogue_line(curr_line)
@@ -41,28 +50,27 @@ func _go_to_next_scene(_resource: DialogueResource) -> void:
 	await SceneManager.change_scene(next_scene.resource_path)
 
 func _set_dialogue_line(line: DialogueLine) -> void:
+	next_line_locked = true
 	for child in $Responses.get_children():
 		child.queue_free()
-		
 	dialogue_label.dialogue_line = line
 	_set_character()
 	dialogue_label.type_out()
 	await dialogue_label.finished_typing
 	await get_tree().create_timer(0.5).timeout
-	
 	for response in line.responses:
 		if response is DialogueResponse:
 			_spawn_response(response)
 			await get_tree().create_timer(0.2).timeout
+	next_line_locked = false
 
 func _set_character() -> void:
-	var curr_character = characters.get(curr_line.character, 'Cutie')
+	var curr_character = characters.get(curr_line.character, characters['Player'])
 	var mood := 'default'
 	if curr_line.has_tag('mood'):
 		mood = curr_line.get_tag_value('mood')
-	var texture: Texture2D = curr_character.get(mood, preload("res://resources/sprites/face0.png"))
+	var texture: Texture2D = curr_character.get(mood, curr_character.get('default', characters['Player']['default']))
 	$Sprite2D.texture = texture
-	
 
 func _spawn_response(response: DialogueResponse) -> void:
 	var node: DialogueResponseBody2D = dialogue_response_body_scene.instantiate()
@@ -72,6 +80,8 @@ func _spawn_response(response: DialogueResponse) -> void:
 	node.clicked.connect(_on_response_clicked)
 
 func _on_response_clicked(response: DialogueResponse) -> void:
+	if next_line_locked:
+		return
 	curr_line = await DialogueManager.get_next_dialogue_line(dialogue, response.next_id)
 	_set_dialogue_line(curr_line)
 

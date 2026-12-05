@@ -1,16 +1,14 @@
 [gd_scene format=3 uid="uid://cpns50rfkroef"]
 
 [ext_resource type="Script" uid="uid://dw88l1okg5dv0" path="res://nodes/dialogue/dialogue_overlay/dialogue_overlay.gd" id="1_fyd3q"]
-[ext_resource type="Resource" uid="uid://db0fidti5rmo4" path="res://scenes/phone_call_scene/phone_call.dialogue" id="2_veubn"]
 [ext_resource type="Theme" uid="uid://bumvl8eswrm1i" path="res://ui/main_theme.tres" id="3_7pqeh"]
 [ext_resource type="Script" uid="uid://g32um0mltv5d" path="res://addons/dialogue_manager/nodes/dialogue_label/dialogue_label.gd" id="3_a36ws"]
 [ext_resource type="PackedScene" uid="uid://byyoscb8km3nu" path="res://nodes/cursor/cursor.tscn" id="5_balvb"]
 [ext_resource type="PackedScene" uid="uid://ba7igbrxk7ftv" path="res://nodes/bounds/bounds.tscn" id="6_ujoka"]
-[ext_resource type="Texture2D" uid="uid://jg0k6hb3xucn" path="res://resources/sprites/face0.png" id="7_ab47k"]
+[ext_resource type="Texture2D" uid="uid://jg0k6hb3xucn" path="res://resources/sprites/characters/cutie/face0.png" id="7_ab47k"]
 
 [node name="DialogueOverlay" type="Node2D" unique_id=2080183496]
 script = ExtResource("1_fyd3q")
-dialogue = ExtResource("2_veubn")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1208201059]
 

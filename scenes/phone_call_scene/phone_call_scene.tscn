@@ -1,9 +1,11 @@
-[gd_scene format=3 uid="uid://c6d2eu3asg2kb"]
+[gd_scene format=3 uid="uid://7km7s1na0f08"]
 
-[ext_resource type="PackedScene" uid="uid://cpns50rfkroef" path="res://nodes/dialogue/dialogue_overlay/dialogue_overlay.tscn" id="1_vrfwx"]
-[ext_resource type="PackedScene" uid="uid://bck0qppba4nfb" path="res://scenes/kissing_scene/kissing_scene.tscn" id="3_6388x"]
+[ext_resource type="PackedScene" uid="uid://c6d2eu3asg2kb" path="res://scenes/base_dialogue_scene.tscn" id="1_vrfwx"]
+[ext_resource type="Resource" uid="uid://db0fidti5rmo4" path="res://scenes/phone_call_scene/phone_call.dialogue" id="2_1pnnu"]
+[ext_resource type="PackedScene" uid="uid://blj238esxtm4m" path="res://scenes/food_scene/food_scene.tscn" id="3_hn407"]
 
-[node name="PhoneCallScene" type="Node2D" unique_id=1892928480]
+[node name="DialogueScene" unique_id=1892928480 instance=ExtResource("1_vrfwx")]
 
-[node name="DialogueOverlay" parent="." unique_id=2080183496 instance=ExtResource("1_vrfwx")]
-next_scene = ExtResource("3_6388x")
+[node name="DialogueOverlay" parent="." index="0" unique_id=2080183496]
+dialogue = ExtResource("2_1pnnu")
+next_scene = ExtResource("3_hn407")

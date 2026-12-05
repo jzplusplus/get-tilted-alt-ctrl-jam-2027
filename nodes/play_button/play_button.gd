@@ -1,5 +1,7 @@
 extends RigidBody2D
 
+@export var next_scene: PackedScene 
+
 func button_a_clicked() -> bool:
 	clicked()
 	return true
@@ -9,4 +11,4 @@ func button_b_clicked() -> bool:
 	return true
 
 func clicked() -> void:
-	SceneManager.change_scene("res://scenes/phone_call_scene/phone_call_scene.tscn")
+	SceneManager.change_scene(next_scene.resource_path)

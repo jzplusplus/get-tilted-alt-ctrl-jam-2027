@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://bck0qppba4nfb"]
 
 [ext_resource type="Script" uid="uid://eakkaadl5rca" path="res://scenes/kissing_scene.gd" id="1_cvqbq"]
-[ext_resource type="Texture2D" uid="uid://jg0k6hb3xucn" path="res://resources/sprites/face0.png" id="1_dvb8e"]
-[ext_resource type="Texture2D" uid="uid://dauj65eqtibnd" path="res://resources/sprites/face1.png" id="2_cvqbq"]
-[ext_resource type="Texture2D" uid="uid://ddw6ibfreuquw" path="res://resources/sprites/face2.png" id="3_aekor"]
+[ext_resource type="Texture2D" uid="uid://jg0k6hb3xucn" path="res://resources/sprites/characters/cutie/face0.png" id="1_dvb8e"]
+[ext_resource type="Texture2D" uid="uid://dauj65eqtibnd" path="res://resources/sprites/characters/cutie/face1.png" id="2_cvqbq"]
+[ext_resource type="Texture2D" uid="uid://ddw6ibfreuquw" path="res://resources/sprites/characters/cutie/face2.png" id="3_aekor"]
 [ext_resource type="PackedScene" uid="uid://byyoscb8km3nu" path="res://nodes/cursor/cursor.tscn" id="4_a2vf1"]
-[ext_resource type="Texture2D" uid="uid://crsmhnvk2kcft" path="res://resources/sprites/face3.png" id="5_aekor"]
+[ext_resource type="Texture2D" uid="uid://crsmhnvk2kcft" path="res://resources/sprites/characters/cutie/face3.png" id="5_aekor"]
 [ext_resource type="Texture2D" uid="uid://drn4ls61gdooy" path="res://resources/sprites/lips.png" id="5_nuj5r"]
-[ext_resource type="Texture2D" uid="uid://vmpfmjejwy6i" path="res://resources/sprites/face4.png" id="6_a2vf1"]
+[ext_resource type="Texture2D" uid="uid://vmpfmjejwy6i" path="res://resources/sprites/characters/cutie/face4.png" id="6_a2vf1"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_e5wof"]
 animations = [{
@@ -94,8 +94,6 @@ shape = SubResource("WorldBoundaryShape2D_nuj5r")
 
 [node name="Cursor" parent="." unique_id=847940807 instance=ExtResource("4_a2vf1")]
 position = Vector2(256, 423)
-texture_normal = null
-texture_pressed = null
 
 [node name="Sprite2D" parent="Cursor" index="2" unique_id=1881729868]
 scale = Vector2(1, 1)

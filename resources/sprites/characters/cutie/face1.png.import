@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://vmpfmjejwy6i"
-path="res://.godot/imported/face4.png-c8dceb52c064988e14c7556d0d6aaed4.ctex"
+uid="uid://dauj65eqtibnd"
+path="res://.godot/imported/face1.png-aff15b88f9fbccf441d138382855e668.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resources/sprites/face4.png"
-dest_files=["res://.godot/imported/face4.png-c8dceb52c064988e14c7556d0d6aaed4.ctex"]
+source_file="res://resources/sprites/characters/cutie/face1.png"
+dest_files=["res://.godot/imported/face1.png-aff15b88f9fbccf441d138382855e668.ctex"]
 
 [params]
 

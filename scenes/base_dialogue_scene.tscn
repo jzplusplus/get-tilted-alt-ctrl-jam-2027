@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://c6d2eu3asg2kb"]
+
+[ext_resource type="PackedScene" uid="uid://cpns50rfkroef" path="res://nodes/dialogue/dialogue_overlay/dialogue_overlay.tscn" id="1_m2kcc"]
+
+[node name="DialogueScene" type="Node2D" unique_id=1892928480]
+
+[node name="DialogueOverlay" parent="." unique_id=2080183496 instance=ExtResource("1_m2kcc")]

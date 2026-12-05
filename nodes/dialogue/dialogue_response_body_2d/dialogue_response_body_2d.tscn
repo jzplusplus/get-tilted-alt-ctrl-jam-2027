@@ -11,6 +11,8 @@ y_sort_enabled = true
 collision_layer = 4
 collision_mask = 5
 script = ExtResource("1_dapbi")
+small_color = Color(0.59607846, 0.9843137, 0.59607846, 0.64705884)
+large_color = Color(0.98039216, 0.5019608, 0.44705883, 0.6862745)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1619790370]
 shape = SubResource("CircleShape2D_om38c")

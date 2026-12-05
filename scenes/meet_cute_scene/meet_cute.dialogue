@@ -1,0 +1,16 @@
+~ start
+Phew... how long have I been walking through this park? Feels like forever. I think I'm lost or something.
+Maybe I should ask this person over there? *they're kinda cute*
+- Go talk to her.
+	~ ask
+	Hello! Awkward question, but how do I get out of here?
+	Cutie: Out of where? The park?
+	- Yes, the park.
+		Cutie: [#mood=tired] <Let's write more>
+	- Of course I mean the park!
+		Cutie: [#mood=skeptical] <Let's write more>
+- Give up and die of exhaustion.
+	............ the end...........?
+	Ok fine I'll go ask her about it.
+	=> ask
+=> END
