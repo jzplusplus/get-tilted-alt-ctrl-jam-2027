@@ -22,8 +22,9 @@ func _physics_process(delta: float) -> void:
 	linear_velocity = linear_velocity * (1.0 - damping)
 
 func _process(delta: float) -> void:
-	if Input.is_action_pressed(&"button_a") || Input.is_action_pressed(&"button_b"):
+	if Input.is_action_just_pressed(&"button_a") || Input.is_action_just_pressed(&"button_b"):
 		$Sprite2D.texture = texture_pressed
+		SoundManager.play_sfx(pressed_sfx, global_position)
 	else:
 		$Sprite2D.texture = texture_normal
 	
