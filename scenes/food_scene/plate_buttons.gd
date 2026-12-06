@@ -4,6 +4,7 @@ class_name PlateCursor
 
 @export var steak_scene: PackedScene
 @export var pea_scene: PackedScene
+@export var potat_scene: PackedScene
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -20,6 +21,17 @@ func _physics_process(delta: float) -> void:
 		steak.global_position = global_position
 		steak.global_position.y += 0.2
 		steak.rotation.y = randf() * 3.14 * 2
+		
+		for i in range(4):
+
+			var potat := potat_scene.instantiate()
+			root.add_child(potat)
+			potat.global_position = global_position
+			potat.global_position.y += 0.2
+			potat.global_position.x += randf() - 0.5
+			potat.global_position.z += randf() - 0.5
+			potat.rotation.y = randf() * 3.14 * 2
+
 		#
 		for i in range(30):
 			var pea := pea_scene.instantiate()

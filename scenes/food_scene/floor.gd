@@ -30,14 +30,9 @@ func _on_area_3d_body_entered(body: Node3D) -> void:
 				material.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_ALWAYS
 				t.tween_property(material, "albedo_color:a", 0.0, 1.0)
 				await t.finished
-				print("fade steak?")
-				steak = true
-
 			break
 	#await t.finished
 	#t.tween_property(body)
 	#await t.finished	
 	if body and !body.is_queued_for_deletion():
-		if steak:
-			print("steak bye")
 		body.queue_free()

@@ -7,7 +7,7 @@ class_name MouseAngleThing
 # This might be different on windows
 #@export var ninety_degrees_is_X_mouse_units = 1600
 # tested on mac
-@export var ninety_degrees_is_X_mouse_units = 6400 * 2
+@export var ninety_degrees_is_X_mouse_units = 6400 
 
 var mouse_velocity_x_values: Array[float] = []
 var mouse_velocity_y_values: Array[float] = []
