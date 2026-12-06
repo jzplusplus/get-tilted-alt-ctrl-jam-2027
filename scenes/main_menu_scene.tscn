@@ -32,9 +32,10 @@ size = Vector2(1052, 38)
 [node name="MainMenu" type="Node2D" unique_id=730603789]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1592089799]
-layer = -1
+layer = -10000
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=27466106]
+z_index = -1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -143,10 +144,6 @@ shape = SubResource("CircleShape2D_fn5af")
 collision_layer = 4
 collision_mask = 5
 next_scene = ExtResource("4_yj20m")
-
-[node name="Bounds" parent="Play/PlayButton" unique_id=2104018112 instance=ExtResource("2_yj20m")]
-
-[node name="Bounds" parent="Play/PlayButton/Bounds" unique_id=475801914 instance=ExtResource("2_yj20m")]
 
 [node name="Cursor" parent="." unique_id=847940807 instance=ExtResource("3_7hcs8")]
 position = Vector2(766, 475)
