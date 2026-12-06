@@ -5,7 +5,7 @@ class_name Cursor3D
 @onready var mouse_thing = $MouseAngleThing
 
 @export var damping := 0.1
-@export var speed := 0.01
+@export var speed := 0.02
 
 var linear_velocity := Vector3.ZERO
 
