@@ -1,10 +1,19 @@
 ~ start
-Cutie: [#mood=bloodshot] Hello? This is a longer piece of dialogue
+Andros: Hello?
 - Hi!
 - Erm...
 - What is this game about?
 - I'm here.
 - Hello?
-- Dinner. Now.
+- Dinner. Now. => disgust
 - [#size=0.5] Goodbye.
+=> END
+
+"That's so freaking hot"
+
+~ disgust
+[#mood=disgust] ... Ok. Who are you?
+- I'm the best. Let's go out.
+- Sorry. That was weird.
+	I forgive you.
 => END
