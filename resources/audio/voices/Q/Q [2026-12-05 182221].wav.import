@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://gsafhgbg6fvf"
+path="res://.godot/imported/Q [2026-12-05 182221].wav-7701e26c9814a3617bacb427697ed8e3.sample"
+
+[deps]
+
+source_file="res://resources/audio/voices/Q/Q [2026-12-05 182221].wav"
+dest_files=["res://.godot/imported/Q [2026-12-05 182221].wav-7701e26c9814a3617bacb427697ed8e3.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
