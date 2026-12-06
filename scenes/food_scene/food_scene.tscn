@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://bl3rsxas24t37" path="res://scenes/food_scene/rigid_body_pea.tscn" id="1_4lg1k"]
 [ext_resource type="Script" uid="uid://8ms6pp7sqnqg" path="res://scenes/food_scene/dumbtest.gd" id="1_s0clg"]
+[ext_resource type="Texture2D" uid="uid://ukpujkpa40na" path="res://third_party/Spiral Atlas VN House Backgrounds/kitchen.jpg" id="2_rdun8"]
 [ext_resource type="ArrayMesh" uid="uid://dkl0q5usdueji" path="res://resources/3D/plate_model.res" id="4_7cfja"]
 [ext_resource type="Script" uid="uid://cwd4hkjqu2d4x" path="res://scenes/food_scene/plate_buttons.gd" id="4_s0clg"]
 [ext_resource type="PackedScene" uid="uid://bdaan6ry11upr" path="res://resources/3D/potato.glb" id="5_kooqq"]
@@ -47,6 +48,11 @@ transform = Transform3D(1, 0, 0, 0, 0.9275423, 0.37371814, 0, -0.37371814, 0.927
 
 [node name="RightShoulder" type="StaticBody3D" parent="Camera3D" unique_id=1079272315]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6328106, 0, -0.63804525)
+
+[node name="Sprite3D" type="Sprite3D" parent="Camera3D" unique_id=1882145502]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, -11.02)
+pixel_size = 0.016
+texture = ExtResource("2_rdun8")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1017172911]
 transform = Transform3D(1, 0, 0, 0, 0.85198236, 0.52357054, 0, -0.52357054, 0.85198236, -0.19039714, 1.5379064, 1.45859)
