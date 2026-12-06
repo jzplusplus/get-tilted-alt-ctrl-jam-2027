@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://d200ax5y12lcw"]
+
+[ext_resource type="Texture2D" uid="uid://x7unmfiwtd0" path="res://resources/sprites/food/steak.png" id="1_wkbyd"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4n0fg"]
+size = Vector3(0.28, 0.02, 0.35)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7cfja"]
+albedo_texture = ExtResource("1_wkbyd")
+uv1_scale = Vector3(2, 2, 2)
+uv1_offset = Vector3(0.5, 0, 0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_tc4xo"]
+material = SubResource("StandardMaterial3D_7cfja")
+size = Vector3(0.28, 0.02, 0.35)
+
+[node name="Steak" type="RigidBody3D" unique_id=1581047755]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=638162865]
+shape = SubResource("BoxShape3D_4n0fg")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1230718832]
+transform = Transform3D(0.99845916, -0.05549155, 0, 0.05549155, 0.99845916, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("BoxMesh_tc4xo")

@@ -1,5 +1,7 @@
 extends AnimatableBody3D
 
+class_name Cursor3D
+
 @onready var mouse_thing = $MouseAngleThing
 
 @export var damping := 0.1

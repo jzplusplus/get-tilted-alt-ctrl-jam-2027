@@ -29,10 +29,6 @@ func _ready() -> void:
 	pass
 
 func _process(delta: float) -> void:
-	if Input.is_action_just_pressed("exit"):
-		get_tree().quit()
-		
-	
 	var mouse_velocity = Input.get_last_mouse_velocity()
 	var scaled_mouse_velocity = mouse_velocity
 	# Web builds appear to report double mouse velocity.
