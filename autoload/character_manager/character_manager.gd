@@ -69,7 +69,11 @@ var info := {
 	},
 }
 
-@onready var love_interest: Character = Character.values().pick_random()
+@onready var love_interest: Character = Character.values().pick_random():
+	set(value):
+		if value != love_interest:
+			love_interest = value
+			love_interest_changed.emit()
 
 func get_info(character: Character = love_interest) -> Dictionary:
 	return info.get(character, info[Character.ANDROS])
