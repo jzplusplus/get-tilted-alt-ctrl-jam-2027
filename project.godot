@@ -24,6 +24,8 @@ buses/default_bus_layout="uid://bsnl5krnjqc4t"
 SceneManager="*uid://rfrcodqgc76h"
 DialogueManager="*uid://c3rodes2l3gxb"
 SoundManager="*uid://cghmwxgiu83ur"
+AwkwardManager="*uid://epawmqmvdeau"
+CharacterManager="*uid://dttx0kxgp725j"
 
 [display]
 

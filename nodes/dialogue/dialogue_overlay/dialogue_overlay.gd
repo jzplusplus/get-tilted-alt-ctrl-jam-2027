@@ -12,72 +12,6 @@ var dialogue_response_body_scene: PackedScene = preload("res://nodes/dialogue/di
 
 var next_line_locked := false
 
-var curr_character_name: String = ""
-
-@export var characters := {
-	'Cutie': {
-		'neutral': preload("uid://jg0k6hb3xucn"),
-		'tired': preload("uid://ddw6ibfreuquw"),
-		'angry': preload("uid://vmpfmjejwy6i"),
-		'skeptical': preload("uid://dauj65eqtibnd"),
-		'bloodshot': preload("uid://crsmhnvk2kcft"),
-	},
-	'Player': {
-		'neutral': preload("uid://bdhoe6clgyjpt"),
-		'tired': preload("uid://ijfmhhf5b34p"),
-		'angry': preload("uid://bifpptby62qxr"),
-	},
-	'Andros': {
-		'alarm': preload("uid://dgwp8i1o35x0u"),
-		'angry': preload("uid://c0wd8pkgokus2"),
-		'approval': preload("uid://cck77mtwuxog"),
-		'bloodshot': preload("uid://cpeyp4e0tk2dp"),
-		'disgust': preload("uid://ce6teqvhh1ya7"),
-		'kissing': preload("uid://dy62l8fa2u4hw"),
-		'love': preload("uid://cf036qt085fgj"),
-		'neutral': preload("uid://csso0t1kika8h"),
-		'skeptical': preload("uid://bpqs25afdphms"),
-		'tired': preload("uid://5qg5fism8pmv"),
-	}
-}
-
-@export var character_voices := {
-	# J
-	'J': [
-		preload("uid://chmmcir1lk6cm"),
-		preload("uid://bx20ocw851wo"),
-		preload("uid://lbbusc13kw4v"),
-		preload("uid://bswnkr4y5lq7h"),
-		preload("uid://d3ul00on4c80e"),
-		preload("uid://bj28bpgyxacmk"),
-	],
-	# M
-	'Cutie': [
-		preload("uid://da33ijha4tjw3"),
-		preload("uid://ccv4w2ylxpndo"),
-		preload("uid://biveetmj6go34"),
-		preload("uid://70qarlgrbknc"),
-	],
-	# Q
-	'Andros': [
-		preload("uid://gsafhgbg6fvf"),
-		preload("uid://hixx8h31pwpx"),
-		preload("uid://flhgbfii6li"),
-		preload("uid://dt3al3mjl3lf2"),
-		preload("uid://csx2jokj2d1ou"),
-	],
-	# K
-	'K': [
-		preload("uid://ctomoce2bhc0o"),
-		preload("uid://dqr7ub21k0iaf"),
-		preload("uid://c230dokjfckf6"),
-		preload("uid://cpqe8b1ea64tl"),
-		preload("uid://c4pelxxy88j5"),
-		preload("uid://w5fbn0k8n6u2"),
-		preload("uid://brigxh3e3qn5x"),
-	]
-}
-
 func _ready() -> void:
 	DialogueManager.dialogue_ended.connect(_go_to_next_scene)
 	dialogue_label.spoke.connect(_on_spoke)
@@ -87,7 +21,7 @@ func _ready() -> void:
 func _on_spoke(letter: String, letter_index: int, speed: float) -> void:
 	if letter_index % int(1 / utterance_speed) > 0:
 		return
-	var utterances: Array = character_voices.get(curr_character_name, character_voices['Andros'])
+	var utterances: Array = CharacterManager.get_info()['utterance_streams']
 	var utterance: AudioStream = utterances.pick_random()
 	$AudioStreamPlayer.stream = utterance
 	$AudioStreamPlayer.stop()
@@ -131,14 +65,10 @@ func _set_dialogue_line(line: DialogueLine) -> void:
 	next_line_locked = false
 
 func _set_character() -> void:
-	curr_character_name = curr_line.character
-	if curr_character_name.is_empty():
-		curr_character_name = 'Andros'
-	var curr_character = characters.get(curr_character_name, characters['Player'])
 	var mood := 'neutral'
 	if curr_line.has_tag('mood'):
 		mood = curr_line.get_tag_value('mood')
-	var texture: Texture2D = curr_character.get(mood, curr_character.get('neutral', characters['Andros']['neutral']))
+	var texture: Texture2D = CharacterManager.get_texture()
 	$Sprite2D.texture = texture
 
 func _spawn_response(response: DialogueResponse) -> void:
