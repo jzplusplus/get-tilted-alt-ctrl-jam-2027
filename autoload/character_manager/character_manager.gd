@@ -69,7 +69,9 @@ var info := {
 	},
 }
 
-@onready var love_interest: Character = Character.values().pick_random():
+# TODO randomize initial character
+#@onready var love_interest: Character = Character.values().pick_random():
+@onready var love_interest: Character = Character.ANDROS:
 	set(value):
 		if value != love_interest:
 			love_interest = value
