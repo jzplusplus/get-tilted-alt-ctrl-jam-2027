@@ -1,6 +1,6 @@
 extends Node2D
 
-@export var dialogue: DialogueResource
+@export var dialogue: DialogueResource = preload("uid://4j00cc450mgb")
 @export var margin := 200
 @export var next_scene: PackedScene
 
@@ -10,6 +10,8 @@ var curr_line: DialogueLine = null
 var dialogue_response_body_scene: PackedScene = preload("res://nodes/dialogue/dialogue_response_body_2d/dialogue_response_body_2d.tscn")
 
 var next_line_locked := false
+
+var curr_character_name: String = ""
 
 @export var characters := {
 	'Cutie': {
@@ -26,10 +28,38 @@ var next_line_locked := false
 	}
 }
 
+@export var character_voices := {
+	# J
+	'Cutie': [
+		preload("uid://chmmcir1lk6cm"),
+		preload("uid://bx20ocw851wo"),
+		preload("uid://lbbusc13kw4v"),
+		preload("uid://bswnkr4y5lq7h"),
+		preload("uid://d3ul00on4c80e"),
+		preload("uid://bj28bpgyxacmk"),
+	],
+	# M
+	#'Cutie': [
+		#preload("uid://da33ijha4tjw3"),
+		#preload("uid://ccv4w2ylxpndo"),
+		#preload("uid://biveetmj6go34"),
+		#preload("uid://70qarlgrbknc"),
+	#],
+}
+
 func _ready() -> void:
 	DialogueManager.dialogue_ended.connect(_go_to_next_scene)
+	dialogue_label.spoke.connect(_on_spoke)
 	curr_line = await DialogueManager.get_next_dialogue_line(dialogue)
 	_set_dialogue_line(curr_line)
+
+func _on_spoke(letter: String, letter_index: int, speed: float) -> void:
+	if letter_index % 5 > 0:
+		return
+	var utterances: Array = character_voices.get(curr_character_name, character_voices['Cutie'])
+	var utterance: AudioStream = utterances.pick_random()
+	$AudioStreamPlayer.stream = utterance
+	$AudioStreamPlayer.play()
 
 func _process(_delta: float) -> void:
 	if !(Input.is_action_just_pressed(&"button_a") || Input.is_action_just_pressed(&"button_b")):
@@ -68,7 +98,10 @@ func _set_dialogue_line(line: DialogueLine) -> void:
 	next_line_locked = false
 
 func _set_character() -> void:
-	var curr_character = characters.get(curr_line.character, characters['Player'])
+	curr_character_name = curr_line.character
+	if curr_character_name.is_empty():
+		curr_character_name = 'Cutie'
+	var curr_character = characters.get(curr_character_name, characters['Player'])
 	var mood := 'default'
 	if curr_line.has_tag('mood'):
 		mood = curr_line.get_tag_value('mood')

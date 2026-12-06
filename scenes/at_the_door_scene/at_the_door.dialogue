@@ -1,10 +1,10 @@
 ~ start
-Cutie: [#mood=bloodshot] Hello?
+Cutie: [#mood=bloodshot] Hello? This is a longer piece of dialogue
 - Hi!
 - Erm...
 - What is this game about?
 - I'm here.
 - Hello?
 - Dinner. Now.
-- [#size=0.3] Goodbye.
+- [#size=0.5] Goodbye.
 => END

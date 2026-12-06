@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cpqe8b1ea64tl"
+path="res://.godot/imported/K [2026-12-05 182318].wav-c47e66b5777aef24473eac46df53131b.sample"
+
+[deps]
+
+source_file="res://resources/audio/voices/K/K [2026-12-05 182318].wav"
+dest_files=["res://.godot/imported/K [2026-12-05 182318].wav-c47e66b5777aef24473eac46df53131b.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://lbbusc13kw4v"
+path="res://.godot/imported/J [2026-12-05 182236].wav-ff4d568ba17df9aa6994acc2e0b86182.sample"
+
+[deps]
+
+source_file="res://resources/audio/voices/J/J [2026-12-05 182236].wav"
+dest_files=["res://.godot/imported/J [2026-12-05 182236].wav-ff4d568ba17df9aa6994acc2e0b86182.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
