@@ -32,6 +32,9 @@ func _physics_process(delta: float) -> void:
 	
 	
 	var t = transform.translated(linear_velocity * delta)
+	# lol hardcode the bounds
+	t.origin.z = clamp(t.origin.z, -1.5, 1)
+	t.origin.x = clamp(t.origin.x, -3, 3)
 	t.basis = Basis.from_euler(Vector3(deg_to_rad(-mouse_thing.pitch), 0, -deg_to_rad(mouse_thing.roll)))
 	transform = t
 	
