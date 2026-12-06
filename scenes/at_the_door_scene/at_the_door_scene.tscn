@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://mkgpl10wiw6d"]
 
 [ext_resource type="PackedScene" uid="uid://c6d2eu3asg2kb" path="res://scenes/base_dialogue_scene.tscn" id="1_8ppkl"]
-[ext_resource type="PackedScene" uid="uid://blj238esxtm4m" path="res://scenes/food_scene/food_scene.tscn" id="3_t10no"]
+[ext_resource type="PackedScene" uid="uid://byeg484p5hcaf" path="res://scenes/restaurant_dialogue_scene/restaurant_dialogue_scene.tscn" id="3_vu5ug"]
 
 [node name="DialogueScene" unique_id=1892928480 instance=ExtResource("1_8ppkl")]
 
-[node name="DialogueOverlay" parent="." index="0" unique_id=2080183496]
-next_scene = ExtResource("3_t10no")
+[node name="DialogueOverlay" parent="." index="1" unique_id=2080183496]
+next_scene = ExtResource("3_vu5ug")

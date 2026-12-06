@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://byeg484p5hcaf"]
+
+[ext_resource type="PackedScene" uid="uid://c6d2eu3asg2kb" path="res://scenes/base_dialogue_scene.tscn" id="1_202kk"]
+[ext_resource type="Texture2D" uid="uid://dobd6i1pkd1vg" path="res://third_party/Spiral Atlas VN House Backgrounds/dining.jpg" id="2_i0gcr"]
+[ext_resource type="Resource" uid="uid://cf0cu0064lkwc" path="res://scenes/restaurant_dialogue_scene/restaurant.dialogue" id="2_vatx3"]
+[ext_resource type="PackedScene" uid="uid://blj238esxtm4m" path="res://scenes/food_scene/food_scene.tscn" id="3_p3tel"]
+
+[node name="DialogueScene" unique_id=1892928480 instance=ExtResource("1_202kk")]
+
+[node name="TextureRect" parent="CanvasLayer" parent_id_path=PackedInt32Array(801267540) index="0" unique_id=2137113670]
+texture = ExtResource("2_i0gcr")
+
+[node name="DialogueOverlay" parent="." index="1" unique_id=2080183496]
+dialogue = ExtResource("2_vatx3")
+next_scene = ExtResource("3_p3tel")
