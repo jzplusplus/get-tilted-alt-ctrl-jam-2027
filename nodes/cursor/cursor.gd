@@ -17,10 +17,11 @@ func _physics_process(delta: float) -> void:
 	var sim_mouse_vel := Input.get_vector(&"move_left", &"move_right", &"move_up", &"move_down")
 	if !sim_mouse_vel.is_zero_approx():
 		mouse_velocity = lerp(mouse_velocity, sim_mouse_vel * 10000, 0.1)
+		print(sim_mouse_vel)
 	
 	linear_velocity += delta * mouse_velocity * speed
 	linear_velocity = linear_velocity * (1.0 - damping)
-	
+
 func _process(_delta: float) -> void:
 	if Input.is_action_pressed(&"button_a") || Input.is_action_pressed(&"button_b"):
 		$Sprite2D.texture = texture_pressed

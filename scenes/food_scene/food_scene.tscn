@@ -3,7 +3,9 @@
 [ext_resource type="PackedScene" uid="uid://bl3rsxas24t37" path="res://scenes/food_scene/rigid_body_pea.tscn" id="1_4lg1k"]
 [ext_resource type="Texture2D" uid="uid://dl2153xipyfrx" path="res://resources/sprites/food/plate.png" id="1_7y33f"]
 [ext_resource type="Texture2D" uid="uid://x7unmfiwtd0" path="res://resources/sprites/food/steak.png" id="1_g6lbf"]
+[ext_resource type="Script" uid="uid://3m0twd0dpxd" path="res://nodes/cursor/cursor_3d.gd" id="1_gndsm"]
 [ext_resource type="ArrayMesh" uid="uid://dmpclbd1rj3j4" path="res://resources/3D/plate_model.res" id="4_7cfja"]
+[ext_resource type="Script" uid="uid://ddaofllj01gs4" path="res://nodes/cursor/mouse_angle_thing.gd" id="6_oabt4"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g6lbf"]
 albedo_texture = ExtResource("1_7y33f")
@@ -139,13 +141,17 @@ shape = SubResource("BoxShape3D_4n0fg")
 transform = Transform3D(0.99845916, -0.05549155, 0, 0.05549155, 0.99845916, 0, 0, 0, 1, 0, 0, 0)
 mesh = SubResource("BoxMesh_tc4xo")
 
-[node name="AnimatableBody3D" type="AnimatableBody3D" parent="." unique_id=1102316590]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.18261129, -0.6423329)
+[node name="NewPlate" type="AnimatableBody3D" parent="." unique_id=480615007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3227641, -0.45887893)
+script = ExtResource("1_gndsm")
 
-[node name="PlateModel" type="MeshInstance3D" parent="AnimatableBody3D" unique_id=1017503141]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1545723, -0.018386334, 0.38233083)
+[node name="PlateModel" type="MeshInstance3D" parent="NewPlate" unique_id=1017503141]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.018, 0)
 mesh = ExtResource("4_7cfja")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="AnimatableBody3D" unique_id=1995573254]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1545723, 0, 0.38233083)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NewPlate" unique_id=1995573254]
 shape = SubResource("ConcavePolygonShape3D_gndsm")
+
+[node name="MouseAngleThing" type="Node" parent="NewPlate" unique_id=2098235534]
+script = ExtResource("6_oabt4")
+metadata/_custom_type_script = "uid://ddaofllj01gs4"
