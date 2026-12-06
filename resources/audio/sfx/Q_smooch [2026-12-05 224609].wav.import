@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://ds3df84rfnm1j"
+path="res://.godot/imported/Q_smooch [2026-12-05 224609].wav-c698880541916383497d277271ddbec1.sample"
+
+[deps]
+
+source_file="res://resources/audio/sfx/Q_smooch [2026-12-05 224609].wav"
+dest_files=["res://.godot/imported/Q_smooch [2026-12-05 224609].wav-c698880541916383497d277271ddbec1.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
