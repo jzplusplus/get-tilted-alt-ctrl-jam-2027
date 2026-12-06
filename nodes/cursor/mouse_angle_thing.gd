@@ -74,7 +74,7 @@ func _process(delta: float) -> void:
 		mouse_velocity_y_values_avg = mouse_velocity_y_values_sum / len(mouse_velocity_y_values)
 
 
-	var root = get_tree().root
+	
 	var scale_factor = ninety_degrees_is_X_mouse_units # * root.content_scale_factor
 	roll = clamp(remap(mouse_velocity_x_values_avg, -scale_factor, scale_factor, -90, 90), -90, 90)
 	#Invert pitch angle to be more intuitive.

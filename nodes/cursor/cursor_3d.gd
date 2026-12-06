@@ -50,4 +50,3 @@ func _process(_delta: float) -> void:
 		#SoundManager.play_sfx(pressed_sfx, global_position)
 	#
 	mouse_velocity = Input.get_last_mouse_velocity()
-	
