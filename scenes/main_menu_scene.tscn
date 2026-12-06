@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://1ggog1u2mykf" path="res://nodes/play_button/play_button.tscn" id="2_sb6w7"]
 [ext_resource type="PackedScene" uid="uid://ba7igbrxk7ftv" path="res://nodes/bounds/bounds.tscn" id="2_yj20m"]
 [ext_resource type="PackedScene" uid="uid://byyoscb8km3nu" path="res://nodes/cursor/cursor.tscn" id="3_7hcs8"]
-[ext_resource type="PackedScene" uid="uid://gtrvkofnuweo" path="res://scenes/meet_cute_scene/meet_cute_scene.tscn" id="4_yj20m"]
+[ext_resource type="PackedScene" uid="uid://mkgpl10wiw6d" path="res://scenes/at_the_door_scene/at_the_door_scene.tscn" id="4_yj20m"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_fn5af"]
 
