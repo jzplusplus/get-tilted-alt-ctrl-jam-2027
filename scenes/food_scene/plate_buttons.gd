@@ -13,9 +13,7 @@ func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
 
 	if Input.is_action_just_pressed(&"button_a"):
-		print("time for steak")
 		var steak := steak_scene.instantiate()
-
 		var root = get_tree().root
 		root.add_child(steak)
 		steak.global_position = global_position
