@@ -1,6 +1,7 @@
 extends Node2D
 
 @export var default_crossfade_speed := 1.0
+@export var sfx_pitch_variance := 0.25
 
 @onready var music_bus := AudioServer.get_bus_index(&"Music")
 @onready var sfx_bus := AudioServer.get_bus_index(&"SFX")
@@ -15,7 +16,7 @@ extends Node2D
 var sfx_players: Array[AudioStreamPlayer2D] = []
 var curr_sfx_player := 0
 
-@onready var default_sfx_position := get_viewport().get_window().size / 2.0
+@onready var default_sfx_position := Vector2.ZERO
 
 func _ready() -> void:
 	_init_sfx()
@@ -46,6 +47,7 @@ func crossfade_music(stream: AudioStream, duration: float = default_crossfade_sp
 
 func play_sfx(stream: AudioStream, audio_position: Vector2 = default_sfx_position) -> void:
 	var curr_player := sfx_players[curr_sfx_player]
+	curr_player.pitch_scale = 1.0 + randf_range(-sfx_pitch_variance, sfx_pitch_variance)
 	curr_player.position = audio_position
 	curr_player.stream = stream
 	curr_player.play()

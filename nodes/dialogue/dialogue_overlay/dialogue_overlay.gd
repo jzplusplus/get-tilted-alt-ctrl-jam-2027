@@ -30,21 +30,21 @@ var curr_character_name: String = ""
 
 @export var character_voices := {
 	# J
-	'Cutie': [
-		preload("uid://chmmcir1lk6cm"),
-		preload("uid://bx20ocw851wo"),
-		preload("uid://lbbusc13kw4v"),
-		preload("uid://bswnkr4y5lq7h"),
-		preload("uid://d3ul00on4c80e"),
-		preload("uid://bj28bpgyxacmk"),
-	],
-	# M
 	#'Cutie': [
-		#preload("uid://da33ijha4tjw3"),
-		#preload("uid://ccv4w2ylxpndo"),
-		#preload("uid://biveetmj6go34"),
-		#preload("uid://70qarlgrbknc"),
+		#preload("uid://chmmcir1lk6cm"),
+		#preload("uid://bx20ocw851wo"),
+		#preload("uid://lbbusc13kw4v"),
+		#preload("uid://bswnkr4y5lq7h"),
+		#preload("uid://d3ul00on4c80e"),
+		#preload("uid://bj28bpgyxacmk"),
 	#],
+	# M
+	'Cutie': [
+		preload("uid://da33ijha4tjw3"),
+		preload("uid://ccv4w2ylxpndo"),
+		preload("uid://biveetmj6go34"),
+		preload("uid://70qarlgrbknc"),
+	],
 }
 
 func _ready() -> void:
@@ -54,12 +54,14 @@ func _ready() -> void:
 	_set_dialogue_line(curr_line)
 
 func _on_spoke(letter: String, letter_index: int, speed: float) -> void:
-	if letter_index % 5 > 0:
+	if letter_index % 4 > 0:
 		return
 	var utterances: Array = character_voices.get(curr_character_name, character_voices['Cutie'])
 	var utterance: AudioStream = utterances.pick_random()
 	$AudioStreamPlayer.stream = utterance
+	$AudioStreamPlayer.stop()
 	$AudioStreamPlayer.play()
+	$AudioStreamPlayer.pitch_scale = 1.0 + (randf() / 5.0 - 0.1)
 
 func _process(_delta: float) -> void:
 	if !(Input.is_action_just_pressed(&"button_a") || Input.is_action_just_pressed(&"button_b")):

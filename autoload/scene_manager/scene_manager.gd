@@ -17,7 +17,7 @@ func change_scene(path: String) -> void:
 	var job_counter := JobCounter.new()
 	get_tree().paused = true
 	job_counter.add_job(func(): await fade_in())
-	job_counter.add_job(func(): await SoundManager.crossfade_music(null))
+	#job_counter.add_job(func(): await SoundManager.crossfade_music(null))
 	await job_counter.start_jobs()
 	get_tree().change_scene_to_file(path) 
 	await fade_out()
