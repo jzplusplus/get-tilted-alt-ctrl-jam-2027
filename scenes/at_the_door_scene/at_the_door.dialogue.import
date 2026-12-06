@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://4j00cc450mgb"
+path="res://.godot/imported/at_the_door.dialogue-5b6c45c6b8beca5ec78602a28c8116c8.tres"
+
+[deps]
+
+source_file="res://scenes/at_the_door_scene/at_the_door.dialogue"
+dest_files=["res://.godot/imported/at_the_door.dialogue-5b6c45c6b8beca5ec78602a28c8116c8.tres"]
+
+[params]
+
+defaults=true

@@ -54,6 +54,9 @@ func _set_dialogue_line(line: DialogueLine) -> void:
 	for child in $Responses.get_children():
 		child.queue_free()
 	dialogue_label.dialogue_line = line
+	curr_line = line
+	if curr_line == null:
+		return
 	_set_character()
 	dialogue_label.type_out()
 	await dialogue_label.finished_typing
