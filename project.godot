@@ -82,7 +82,7 @@ button_b={
 
 [internationalization]
 
-locale/translations_pot_files=PackedStringArray("res://scenes/phone_call_scene/phone_call.dialogue", "res://scenes/meet_cute_scene/meet_cute.dialogue", "res://scenes/at_the_door_scene/at_the_door.dialogue")
+locale/translations_pot_files=PackedStringArray("res://scenes/phone_call_scene/phone_call.dialogue", "res://scenes/meet_cute_scene/meet_cute.dialogue", "res://scenes/at_the_door_scene/at_the_door.dialogue", "res://scenes/restaurant_dialogue_scene/restaurant.dialogue")
 locale/test="en"
 
 [layer_names]

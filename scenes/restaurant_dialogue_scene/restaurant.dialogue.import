@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cf0cu0064lkwc"
+path="res://.godot/imported/restaurant.dialogue-8a4e6cd50bf470e665222f16846ac42d.tres"
+
+[deps]
+
+source_file="res://scenes/restaurant_dialogue_scene/restaurant.dialogue"
+dest_files=["res://.godot/imported/restaurant.dialogue-8a4e6cd50bf470e665222f16846ac42d.tres"]
+
+[params]
+
+defaults=true
