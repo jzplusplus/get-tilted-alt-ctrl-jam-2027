@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://re568el518lk"]
+
+[ext_resource type="Theme" uid="uid://cr2aeenrcj3lq" path="res://ui/contacts.tres" id="1_ay3gi"]
+[ext_resource type="Texture2D" uid="uid://1g54cmrp1khu" path="res://resources/sprites/characters/Tree Brancherson/approval.png" id="1_rb0v8"]
+[ext_resource type="Script" uid="uid://bds3yvkpn56bn" path="res://scenes/contacts_scene/set_love_interest.gd" id="3_7gg8o"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ay3gi"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 64
+corner_radius_top_right = 64
+corner_radius_bottom_right = 64
+corner_radius_bottom_left = 64
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7gg8o"]
+size = Vector2(418.5, 113)
+
+[node name="PanelContainer" type="PanelContainer" unique_id=572235642]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 422.0
+offset_bottom = 114.0
+theme = ExtResource("1_ay3gi")
+
+[node name="MarginContainer 1" type="MarginContainer" parent="." unique_id=975951385]
+layout_mode = 2
+theme = ExtResource("1_ay3gi")
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer 1" unique_id=14496844]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer 1/HBoxContainer" unique_id=1487022953]
+clip_children = 2
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 0
+theme = ExtResource("1_ay3gi")
+theme_override_styles/panel = SubResource("StyleBoxFlat_ay3gi")
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer 1/HBoxContainer/PanelContainer" unique_id=600480374]
+layout_mode = 2
+texture = ExtResource("1_rb0v8")
+expand_mode = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer 1/HBoxContainer" unique_id=357711321]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer 1/HBoxContainer/MarginContainer" unique_id=1375504847]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="MarginContainer 1/HBoxContainer/MarginContainer/VBoxContainer" unique_id=1872691839]
+layout_mode = 2
+text = "Firstname Lastname"
+
+[node name="Label2" type="Label" parent="MarginContainer 1/HBoxContainer/MarginContainer/VBoxContainer" unique_id=296290061]
+layout_mode = 2
+text = "Phone number"
+
+[node name="Button" type="Area2D" parent="." unique_id=2027215961]
+script = ExtResource("3_7gg8o")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Button" unique_id=1942188067]
+position = Vector2(212, 56)
+shape = SubResource("RectangleShape2D_7gg8o")

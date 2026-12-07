@@ -13,7 +13,7 @@ func _ready() -> void:
 	var t := create_tween()
 	t.bind_node(slider)
 	t.set_trans(Tween.TRANS_CUBIC)
-	t.tween_property(slider, "value", AwkwardManager.awkward_score, 2.5)
+	t.tween_property(slider, "value", -AwkwardManager.awkward_score, 2.5)
 	t.play()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
