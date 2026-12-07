@@ -16,15 +16,22 @@ func _physics_process(delta: float) -> void:
 	var root = get_tree().root
 
 	if Input.is_action_just_pressed(&"button_a"):
+		var food := Food.new(20)
 		var steak := steak_scene.instantiate()
+		steak.add_child(food)
 		root.add_child(steak)
 		steak.global_position = global_position
 		steak.global_position.y += 0.2
 		steak.rotation.y = randf() * 3.14 * 2
 		
+		
 		for i in range(4):
+			
 
 			var potat := potat_scene.instantiate()
+			food = Food.new(5)
+			potat.add_child(food)
+
 			root.add_child(potat)
 			potat.global_position = global_position
 			potat.global_position.y += 0.2
@@ -35,6 +42,8 @@ func _physics_process(delta: float) -> void:
 		#
 		for i in range(30):
 			var pea := pea_scene.instantiate()
+			food = Food.new(1)
+			pea.add_child(food)
 			root.add_child(pea)
 			pea.global_position = global_position
 			pea.global_position.y += 0.2
