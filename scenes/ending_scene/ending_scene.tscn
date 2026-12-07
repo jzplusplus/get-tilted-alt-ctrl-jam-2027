@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://c0qvjrxptkyjf"]
+
+[ext_resource type="Script" uid="uid://bdfbdrpp6eflt" path="res://scenes/ending_scene/ending_scene.gd" id="1_44k4e"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_0eye1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7hf2c"]
+bg_color = Color(0.2901961, 0, 0, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+expand_margin_left = 4.0
+expand_margin_top = 4.0
+expand_margin_right = 4.0
+expand_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_44k4e"]
+bg_color = Color(1, 0, 0, 1)
+expand_margin_left = 3.0
+expand_margin_top = 3.0
+expand_margin_right = 3.0
+expand_margin_bottom = 3.0
+
+[node name="EndingScene" type="Control" unique_id=2079267402]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_44k4e")
+
+[node name="great" type="Label" parent="." unique_id=1662166706]
+modulate = Color(1, 1, 1, 0.1254902)
+layout_mode = 0
+offset_left = 212.0
+offset_top = 216.0
+offset_right = 984.0
+offset_bottom = 253.0
+text = "Great date! When's the wedding?"
+
+[node name="ok" type="Label" parent="." unique_id=773350735]
+modulate = Color(1, 1, 1, 0.1254902)
+layout_mode = 0
+offset_left = 218.0
+offset_top = 321.0
+offset_right = 990.0
+offset_bottom = 358.0
+text = "I think that went okay"
+
+[node name="bad" type="Label" parent="." unique_id=367907134]
+modulate = Color(1, 1, 1, 0.1254902)
+layout_mode = 0
+offset_left = 213.0
+offset_top = 428.0
+offset_right = 1013.0
+offset_bottom = 465.0
+text = "They probably aren't calling back"
+
+[node name="blocked" type="Label" parent="." unique_id=2059320019]
+modulate = Color(1, 1, 1, 0.1254902)
+layout_mode = 0
+offset_left = 217.0
+offset_top = 541.0
+offset_right = 1017.0
+offset_bottom = 578.0
+text = "blocked"
+
+[node name="VSlider" type="VSlider" parent="." unique_id=1078471438]
+layout_mode = 0
+offset_left = 131.0
+offset_top = 183.0
+offset_right = 235.0
+offset_bottom = 605.0
+theme_override_icons/grabber_disabled = SubResource("PlaceholderTexture2D_0eye1")
+theme_override_styles/slider = SubResource("StyleBoxFlat_7hf2c")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_44k4e")
+min_value = -1000.0
+max_value = 1000.0
+value = -2000.0
+rounded = true
+allow_greater = true
+allow_lesser = true
+editable = false
+scrollable = false
+tick_count = 5
+
+[node name="Label" type="Label" parent="." unique_id=394564103]
+layout_mode = 0
+offset_left = 370.0
+offset_top = 45.0
+offset_right = 709.0
+offset_bottom = 115.0
+theme_override_font_sizes/font_size = 60
+text = "results"
