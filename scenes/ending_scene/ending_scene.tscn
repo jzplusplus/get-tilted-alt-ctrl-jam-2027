@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c0qvjrxptkyjf"]
 
 [ext_resource type="Script" uid="uid://bdfbdrpp6eflt" path="res://scenes/ending_scene/ending_scene.gd" id="1_44k4e"]
+[ext_resource type="PackedScene" uid="uid://bmscmedcirccy" path="res://scenes/credits_scene/credits_scene.tscn" id="2_ttwmn"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_0eye1"]
 
@@ -30,6 +31,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_44k4e")
+next_scene = ExtResource("2_ttwmn")
 
 [node name="great" type="Label" parent="." unique_id=1662166706]
 modulate = Color(1, 1, 1, 0.1254902)

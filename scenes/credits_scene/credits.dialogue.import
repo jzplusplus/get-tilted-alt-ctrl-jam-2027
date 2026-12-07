@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://by6pcdqr5m67o"
+path="res://.godot/imported/credits.dialogue-83471a48f3923a71e9c0b0a19dab6bf2.tres"
+
+[deps]
+
+source_file="res://scenes/credits_scene/credits.dialogue"
+dest_files=["res://.godot/imported/credits.dialogue-83471a48f3923a71e9c0b0a19dab6bf2.tres"]
+
+[params]
+
+defaults=true

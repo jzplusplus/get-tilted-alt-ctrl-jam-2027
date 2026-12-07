@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://cck77mtwuxog" path="res://resources/sprites/characters/Andros Kerkylas/approval.png" id="4_udq5k"]
 [ext_resource type="Texture2D" uid="uid://d4ix6bfm3w8xo" path="res://resources/sprites/characters/Victoria Valentine/approval.png" id="5_aarhd"]
 [ext_resource type="PackedScene" uid="uid://byyoscb8km3nu" path="res://nodes/cursor/cursor.tscn" id="6_co42s"]
+[ext_resource type="PackedScene" uid="uid://ba7igbrxk7ftv" path="res://nodes/bounds/bounds.tscn" id="7_wkea3"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v1ik0"]
 bg_color = Color(1, 0.5372549, 1, 1)
@@ -117,6 +118,8 @@ text = "(853) 386-2558"
 love_interest = 1
 
 [node name="Cursor" parent="." unique_id=847940807 instance=ExtResource("6_co42s")]
+
+[node name="Bounds" parent="." unique_id=1223948881 instance=ExtResource("7_wkea3")]
 
 [editable path="phone/MarginContainer/VBoxContainer/Tree contact"]
 [editable path="phone/MarginContainer/VBoxContainer/Cutie contact"]

@@ -6,8 +6,12 @@ extends Control
 @onready var bad: Label = $bad
 @onready var blocked: Label = $blocked
 
+@export var next_scene: PackedScene
+
 var FADED := Color(1,1,1,0.25)
 var ACTIVE := Color(1,1,1,1)
+
+var next_screen_locked := true
 
 func _ready() -> void:
 	var t := create_tween()
@@ -15,6 +19,8 @@ func _ready() -> void:
 	t.set_trans(Tween.TRANS_CUBIC)
 	t.tween_property(slider, "value", -AwkwardManager.awkward_score, 2.5)
 	t.play()
+	await t.finished
+	next_screen_locked = false
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -38,3 +44,5 @@ func _process(delta: float) -> void:
 		ok.modulate = FADED
 		bad.modulate = FADED
 		blocked.modulate = FADED
+	if !next_screen_locked && (Input.is_action_just_pressed(&"button_a") || Input.is_action_just_pressed(&"button_b")):
+		SceneManager.change_scene(next_scene.resource_path)
