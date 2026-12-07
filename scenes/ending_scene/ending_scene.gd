@@ -19,7 +19,7 @@ func _ready() -> void:
 	t.set_trans(Tween.TRANS_CUBIC)
 	t.tween_property(slider, "value", -AwkwardManager.awkward_score, 2.5)
 	t.play()
-	await t.finished
+	await get_tree().create_timer(2.0).timeout
 	next_screen_locked = false
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
