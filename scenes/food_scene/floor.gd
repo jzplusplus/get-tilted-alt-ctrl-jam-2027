@@ -1,5 +1,6 @@
 extends StaticBody3D
 
+var dropped_sfx: AudioStream = preload("res://resources/audio/sfx/thud.mp3")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -13,6 +14,7 @@ func _process(delta: float) -> void:
 func on_food(food: Food):
 	if food.food_amount:
 		AwkwardManager.awkward_score += food.food_amount
+		SoundManager.play_sfx_3d(dropped_sfx, food.get_parent().global_position, food.get_sfx_volume())
 		food.food_amount = 0
 		
 func _on_area_3d_body_entered(body: Node3D) -> void:
