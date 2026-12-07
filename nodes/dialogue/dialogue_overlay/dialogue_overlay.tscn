@@ -64,6 +64,7 @@ scroll_active = false
 horizontal_alignment = 1
 script = ExtResource("3_a36ws")
 skip_action = &"ui_confirm"
+seconds_per_step = 0.05
 skip_pause_at_abbreviations = PackedStringArray("Mr", "Mrs", "Ms", "Dr", "etc", "eg", "ex")
 metadata/_custom_type_script = "uid://g32um0mltv5d"
 

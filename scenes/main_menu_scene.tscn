@@ -149,4 +149,3 @@ next_scene = ExtResource("4_yj20m")
 
 [node name="Cursor" parent="." unique_id=847940807 instance=ExtResource("3_7hcs8")]
 position = Vector2(766, 475)
-lock_rotation = true

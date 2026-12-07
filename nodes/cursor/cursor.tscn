@@ -20,5 +20,5 @@ collision_mask = 16777215
 shape = SubResource("CircleShape2D_vfskp")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1881729868]
-position = Vector2(21, 21)
-scale = Vector2(2, 2)
+position = Vector2(44, 42)
+scale = Vector2(4, 4)
