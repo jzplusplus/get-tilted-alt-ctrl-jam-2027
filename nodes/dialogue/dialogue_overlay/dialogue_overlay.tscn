@@ -12,6 +12,7 @@ bg_color = Color(0, 0, 0, 0.47843137)
 
 [node name="DialogueOverlay" type="Node2D" unique_id=2080183496]
 script = ExtResource("1_fyd3q")
+next_scene_statement = "..."
 
 [node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=1522887068]
 layer = -1

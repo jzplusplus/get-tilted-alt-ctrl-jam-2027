@@ -69,10 +69,10 @@ func awkward():
 	# What makes a man turn neutral? Lust for gold? Power?
 	# Or were you just born with a heart full of neutrality?
 	var s := \"Wow, I'm entirely neutral about you.\\nWanna kiss and change my mind?\"
-	if AwkwardManager.awkward_score > start_awkward:
-		s = \"That was disguisting.\\nI kind of like it.\"
-	else:
-		s = \"Mmmm that food was so good.\\nNow let me have a taste of you.\"
+	if AwkwardManager.awkward_score > (start_awkward + 100):
+		s = \"That was disgusting!\\nI kind of like it though.\"
+	elif AwkwardManager.awkward_score < (start_awkward - 100):
+		s = \"Mmmm I'm stuffed.\\nNow let me have a taste of you!\"
 		
 	await SceneManager.change_scene(\"res://scenes/kissing_scene/kissing_scene.tscn\", s)
 

@@ -32,8 +32,8 @@ func _on_spoke(letter: String, letter_index: int, speed: float) -> void:
 	var ch := CharacterManager.get_character_by_first_name(curr_line.character)
 	var utterances: Array = CharacterManager.get_info(ch)['utterance_streams']
 	var utterance: AudioStream = utterances.pick_random()
-	$AudioStreamPlayer.stream = utterance
 	$AudioStreamPlayer.stop()
+	$AudioStreamPlayer.stream = utterance
 	$AudioStreamPlayer.play()
 	$AudioStreamPlayer.pitch_scale = 1.0 + (randf() / 5.0 - 0.1)
 

@@ -13,3 +13,4 @@ texture = ExtResource("2_i0gcr")
 [node name="DialogueOverlay" parent="." index="1" unique_id=2080183496]
 dialogue = ExtResource("2_vatx3")
 next_scene = ExtResource("3_p3tel")
+next_scene_statement = "Three seconds later..."
