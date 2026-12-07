@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bck0qppba4nfb"]
 
-[ext_resource type="Script" uid="uid://eakkaadl5rca" path="res://scenes/kissing_scene.gd" id="1_cvqbq"]
+[ext_resource type="Script" uid="uid://eakkaadl5rca" path="res://scenes/kissing_scene/kissing_scene.gd" id="1_cvqbq"]
 [ext_resource type="Texture2D" uid="uid://jg0k6hb3xucn" path="res://resources/sprites/characters/cutie/face0.png" id="1_dvb8e"]
 [ext_resource type="Texture2D" uid="uid://dauj65eqtibnd" path="res://resources/sprites/characters/cutie/face1.png" id="2_cvqbq"]
 [ext_resource type="Texture2D" uid="uid://ddw6ibfreuquw" path="res://resources/sprites/characters/cutie/face2.png" id="3_aekor"]
