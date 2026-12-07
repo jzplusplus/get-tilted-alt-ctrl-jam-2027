@@ -35,7 +35,7 @@ func _process(delta: float) -> void:
 		else:
 			$face.texture = bloodshot_texture
 		
-		AwkwardManager.awkward_score += 0.25 * delta
+		AwkwardManager.awkward_score += 5 * delta
 		
 		if upper and lower and $face.texture == kissing_texture:
 			success = true
