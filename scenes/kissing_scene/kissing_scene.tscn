@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://crsmhnvk2kcft" path="res://resources/sprites/characters/cutie/face3.png" id="5_aekor"]
 [ext_resource type="Texture2D" uid="uid://vmpfmjejwy6i" path="res://resources/sprites/characters/cutie/face4.png" id="6_a2vf1"]
 [ext_resource type="Texture2D" uid="uid://h5fyqlr3k53a" path="res://resources/sprites/lip-upper.png" id="7_0bdmy"]
+[ext_resource type="Texture2D" uid="uid://csso0t1kika8h" path="res://resources/sprites/characters/Andros Kerkylas/neutral.png" id="7_ag6dh"]
 [ext_resource type="Texture2D" uid="uid://br5ivamccho3w" path="res://resources/sprites/lip-lower.png" id="8_axhex"]
 [ext_resource type="PackedScene" uid="uid://ba7igbrxk7ftv" path="res://nodes/bounds/bounds.tscn" id="10_axhex"]
 
@@ -34,10 +35,14 @@ animations = [{
 "speed": 10.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q8h1y"]
+size = Vector2(69.04675, 18.411743)
+
 [node name="KissingScene" type="Node2D" unique_id=675699212]
 script = ExtResource("1_cvqbq")
 
-[node name="face" type="AnimatedSprite2D" parent="." unique_id=1678474681]
+[node name="backup" type="AnimatedSprite2D" parent="." unique_id=1678474681]
+visible = false
 position = Vector2(562.5, 278)
 scale = Vector2(1.0276595, 1.052)
 sprite_frames = SubResource("SpriteFrames_e5wof")
@@ -58,13 +63,59 @@ metadata/_aseprite_wizard_interface_config_ = {
 }
 }
 
-[node name="lips" type="Sprite2D" parent="." unique_id=1461328170]
-position = Vector2(588, 575)
+[node name="face" type="Sprite2D" parent="." unique_id=77919334]
+position = Vector2(580.00006, 379)
+scale = Vector2(1.6258299, 1.6643384)
+texture = ExtResource("7_ag6dh")
+centered = false
+offset = Vector2(-250, -220)
+metadata/_aseprite_wizard_interface_config_ = {
+"animation_section": false,
+"pending_changes": {
+"convert_fps_field": 60.0,
+"convert_ms_field": 16.0,
+"convert_to_fps": false,
+"embed_tex": true,
+"i_mode": 0,
+"keep_anim_length": false,
+"layers": [],
+"o_ex_p": "",
+"o_folder": "",
+"o_name": "",
+"only_visible": false,
+"player": "",
+"scale": "1.0",
+"slice": "",
+"source": "",
+"source_uid": -1
+}
+}
+
+[node name="Area2D" type="Area2D" parent="face" unique_id=72526004]
+position = Vector2(-1.8452489, 54.07554)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="face/Area2D" unique_id=2136656622]
+position = Vector2(1.1506958, -0.7941284)
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("RectangleShape2D_q8h1y")
+
+[node name="lips" type="Area2D" parent="." unique_id=1055165329]
+position = Vector2(577, 588)
+scale = Vector2(2.825835, 4.5043383)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="lips" unique_id=1291590873]
+position = Vector2(1.1506958, -0.7941284)
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("RectangleShape2D_q8h1y")
 
 [node name="lip-upper" type="Sprite2D" parent="lips" unique_id=1407182115]
+position = Vector2(3.8926544, -2.8861008)
+scale = Vector2(0.3538777, 0.2220082)
 texture = ExtResource("7_0bdmy")
 
 [node name="lip-lower" type="Sprite2D" parent="lips" unique_id=94695174]
+position = Vector2(3.8926544, -2.8861008)
+scale = Vector2(0.3538777, 0.2220082)
 texture = ExtResource("8_axhex")
 
 [node name="Cursor" parent="." unique_id=847940807 instance=ExtResource("4_a2vf1")]
@@ -75,5 +126,8 @@ visible = false
 scale = Vector2(1, 1)
 
 [node name="Bounds" parent="." unique_id=1223948881 instance=ExtResource("10_axhex")]
+
+[connection signal="area_entered" from="lips" to="." method="_on_lips_area_entered"]
+[connection signal="area_exited" from="lips" to="." method="_on_lips_area_exited"]
 
 [editable path="Cursor"]
