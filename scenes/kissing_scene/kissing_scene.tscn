@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://eakkaadl5rca" path="res://scenes/kissing_scene/kissing_scene.gd" id="1_cvqbq"]
 [ext_resource type="Texture2D" uid="uid://jg0k6hb3xucn" path="res://resources/sprites/characters/cutie/face0.png" id="1_dvb8e"]
+[ext_resource type="Texture2D" uid="uid://bxaumx1xoms5c" path="res://third_party/Spiral Atlas VN House Backgrounds/single bedroom.jpg" id="2_bbim8"]
 [ext_resource type="Texture2D" uid="uid://dauj65eqtibnd" path="res://resources/sprites/characters/cutie/face1.png" id="2_cvqbq"]
 [ext_resource type="Texture2D" uid="uid://ddw6ibfreuquw" path="res://resources/sprites/characters/cutie/face2.png" id="3_aekor"]
 [ext_resource type="PackedScene" uid="uid://byyoscb8km3nu" path="res://nodes/cursor/cursor.tscn" id="4_a2vf1"]
@@ -40,6 +41,20 @@ size = Vector2(69.04675, 18.411743)
 
 [node name="KissingScene" type="Node2D" unique_id=675699212]
 script = ExtResource("1_cvqbq")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=732299355]
+layer = -1
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=350216697]
+modulate = Color(0.25794438, 0.27773902, 0.38262936, 1)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_bbim8")
+expand_mode = 2
+stretch_mode = 6
 
 [node name="backup" type="AnimatedSprite2D" parent="." unique_id=1678474681]
 visible = false

@@ -8,7 +8,11 @@
 [node name="DialogueScene" unique_id=1892928480 instance=ExtResource("1_202kk")]
 
 [node name="TextureRect" parent="CanvasLayer" parent_id_path=PackedInt32Array(801267540) index="0" unique_id=2137113670]
+modulate = Color(0.5596483, 0.45552886, 0.35672387, 1)
 texture = ExtResource("2_i0gcr")
+
+[node name="ColorRect" parent="CanvasLayer" parent_id_path=PackedInt32Array(801267540) index="1" unique_id=2087407371]
+visible = false
 
 [node name="DialogueOverlay" parent="." index="1" unique_id=2080183496]
 dialogue = ExtResource("2_vatx3")

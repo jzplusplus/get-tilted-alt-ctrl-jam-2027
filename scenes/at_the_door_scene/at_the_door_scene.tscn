@@ -5,5 +5,11 @@
 
 [node name="DialogueScene" unique_id=1892928480 instance=ExtResource("1_8ppkl")]
 
+[node name="TextureRect" parent="CanvasLayer" parent_id_path=PackedInt32Array(801267540) index="0" unique_id=2137113670]
+modulate = Color(0.6320886, 0.532336, 0.34327027, 1)
+
+[node name="ColorRect" parent="CanvasLayer" parent_id_path=PackedInt32Array(801267540) index="1" unique_id=2087407371]
+visible = false
+
 [node name="DialogueOverlay" parent="." index="1" unique_id=2080183496]
 next_scene = ExtResource("3_vu5ug")

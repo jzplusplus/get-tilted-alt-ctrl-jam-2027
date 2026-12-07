@@ -111,6 +111,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6328106, 0, -0.63804525)
 
 [node name="Sprite3D" type="Sprite3D" parent="Camera3D" unique_id=1882145502]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, -11.02)
+modulate = Color(0.6338924, 0.46062094, 0.32304093, 1)
 pixel_size = 0.016
 texture = ExtResource("2_rdun8")
 
