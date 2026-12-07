@@ -98,7 +98,6 @@ func _on_response_clicked(response: DialogueResponse) -> void:
 	selected_responses[response.id] = true
 	if response.has_tag('awk'):
 		var awk = float(response.get_tag_value('awk'))
-		print('Awkward: %d' % [awk])
 		AwkwardManager.awkward_score += awk
 
 func _random_screen_position() -> Vector2:
