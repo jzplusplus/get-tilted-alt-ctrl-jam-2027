@@ -63,6 +63,8 @@ func _set_dialogue_line(line: DialogueLine) -> void:
 	dialogue_label.visible = curr_line != null
 	if curr_line == null:
 		return
+	if curr_line.has_tag('mood'):
+		CharacterManager.curr_mood = curr_line.get_tag_value('mood')
 	_set_character()
 	dialogue_label.type_out()
 	await dialogue_label.finished_typing
@@ -70,12 +72,9 @@ func _set_dialogue_line(line: DialogueLine) -> void:
 	for response in line.responses:
 		if response is DialogueResponse:
 			_spawn_response(response)
-			await get_tree().create_timer(0.2).timeout
 	next_line_locked = false
 
 func _set_character() -> void:
-	if curr_line.has_tag('mood'):
-		CharacterManager.curr_mood = curr_line.get_tag_value('mood')
 	var ch := CharacterManager.get_character_by_first_name(curr_line.character)
 	$CanvasLayer2/MarginContainer2/CharacterRect.texture = CharacterManager.get_texture(ch, CharacterManager.curr_mood)
 
@@ -93,12 +92,13 @@ func _on_response_clicked(response: DialogueResponse) -> void:
 		return
 	if response.has_tag('mood'):
 		CharacterManager.curr_mood = response.get_tag_value('mood')
-	curr_line = await DialogueManager.get_next_dialogue_line(dialogue, response.next_id)
-	_set_dialogue_line(curr_line)
-	selected_responses[response.id] = true
 	if response.has_tag('awk'):
 		var awk = float(response.get_tag_value('awk'))
 		AwkwardManager.awkward_score += awk
+	_set_character()
+	curr_line = await DialogueManager.get_next_dialogue_line(dialogue, response.next_id)
+	_set_dialogue_line(curr_line)
+	selected_responses[response.id] = true
 
 func _random_screen_position() -> Vector2:
 	var screen_size := get_viewport().get_window().size

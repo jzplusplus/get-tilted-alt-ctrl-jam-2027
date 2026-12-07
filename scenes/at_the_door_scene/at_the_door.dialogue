@@ -16,7 +16,7 @@ Door: [rainbow][/rainbow]
 		Ok. Well I think you're trying to ask me out on a dinner date and then you're going to try to kiss me or something.
 		If you keep doing weird stuff, I'll judge you for it. => skip_intro
 	- [#size=2,#awk=10] Want to play some games?
-		[#mood=disgust] [fade length=22]That's so freakin' hot[/fade] Ew. No. What do you want? => ask_out
+		[#mood=disgust] Ew. No. What do you want? => ask_out
 - [#awk=10,#size=1.5,#one_time] I'm here.
 	[#mood=tired] I see that. => ask_out
 - [#awk=1,#size=2,#mood=skeptical] Hello? => intro

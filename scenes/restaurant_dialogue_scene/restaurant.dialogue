@@ -17,3 +17,4 @@ I'm enjoying my food, but can I have some of your steak and potatoes?
 - I'd love to! => END
 - [#awk=25,#mood=tired] No. Feed yourself.
 	[[Ok|Alright|But... fine]]... => more
+- [#awk=50,#mood=alarm] That's so [shake]freakin' hot[/shake] => END
