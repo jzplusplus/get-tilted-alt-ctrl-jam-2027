@@ -1,7 +1,7 @@
 extends Control
 
-@onready var color_rect: ColorRect = $ColorRect
-@onready var label: Label = $ColorRect/Label
+@onready var color_rect: ColorRect = $CanvasLayer/ColorRect
+@onready var label: Label = $CanvasLayer/ColorRect/Label
 
 var scene_root: Node = null
 

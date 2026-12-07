@@ -1,7 +1,7 @@
 ~ start
 Door: [rainbow][/rainbow]
 - [b]*Knock knock*[/b]
-	Door: [shake]...[/shake] => intro
+	Door: [shake]!!![/shake] => intro
 - [#awk=10] [wave][fade length=7]*wait*[/fade][/wave] => start
 - [#awk=20] [shake]*fidget*[/shake] => start
 
@@ -11,7 +11,7 @@ Door: [rainbow][/rainbow]
 - [#mood=approval] Hi! I'm here. => ask_out
 - [#awk=10,#size=1.5,#mood=skeptical] Erm... => intro
 - [#awk=20,#size=1.5,#mood=tired,#one_time] What is this game about?
-	Uhh... that's kind of a weird thing to say. Are playing games with me?
+	Uhh... that's kind of a weird thing to say. Are you playing games with me?
 	- [#size=2,#awk=5] I'm not playing!
 		Ok. Well I think you're trying to ask me out on a dinner date and then you're going to try to kiss me or something.
 		If you keep doing weird stuff, I'll judge you for it. => skip_intro

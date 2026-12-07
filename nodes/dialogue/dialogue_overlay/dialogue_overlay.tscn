@@ -7,6 +7,9 @@
 [ext_resource type="PackedScene" uid="uid://byyoscb8km3nu" path="res://nodes/cursor/cursor.tscn" id="5_balvb"]
 [ext_resource type="PackedScene" uid="uid://ba7igbrxk7ftv" path="res://nodes/bounds/bounds.tscn" id="6_ujoka"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kptbv"]
+bg_color = Color(0, 0, 0, 0.47843137)
+
 [node name="DialogueOverlay" type="Node2D" unique_id=2080183496]
 script = ExtResource("1_fyd3q")
 
@@ -48,9 +51,11 @@ layout_mode = 2
 alignment = 1
 
 [node name="DialogueLabel" type="RichTextLabel" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=349397822]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 theme = ExtResource("3_7pqeh")
+theme_override_styles/normal = SubResource("StyleBoxFlat_kptbv")
 bbcode_enabled = true
 text = "
 "

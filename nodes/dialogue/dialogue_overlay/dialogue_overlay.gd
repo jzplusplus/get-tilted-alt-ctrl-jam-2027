@@ -3,6 +3,7 @@ extends Node2D
 @export var dialogue: DialogueResource = preload("uid://4j00cc450mgb")
 @export var margin := 200
 @export var next_scene: PackedScene
+@export var next_scene_statement := 'Some time later...'
 @export var utterance_speed := 1.0
 
 @onready var dialogue_label: DialogueLabel = $CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/DialogueLabel
@@ -14,6 +15,8 @@ var next_line_locked := false
 
 var selected_responses := {}
 
+var letter_regexp := RegEx.create_from_string('[\\w|!]')
+
 func _ready() -> void:
 	DialogueManager.dialogue_ended.connect(_go_to_next_scene)
 	dialogue_label.spoke.connect(_on_spoke)
@@ -21,6 +24,8 @@ func _ready() -> void:
 	_set_dialogue_line(curr_line)
 
 func _on_spoke(letter: String, letter_index: int, speed: float) -> void:
+	if !letter_regexp.search(letter):
+		return
 	if letter_index % int(1 / utterance_speed) > 0:
 		return
 	var ch := CharacterManager.get_character_by_first_name(curr_line.character)
@@ -43,11 +48,11 @@ func _process(_delta: float) -> void:
 			await _set_dialogue_line(curr_line)
 		
 func go_to_next_scene() -> void:
-	await SceneManager.change_scene(next_scene.resource_path, 'asdf')
+	await SceneManager.change_scene(next_scene.resource_path, next_scene_statement)
 
 func _go_to_next_scene(_resource: DialogueResource) -> void:
 	assert(next_scene, 'next_scene must exist!')
-	await SceneManager.change_scene(next_scene.resource_path,'jkl;')
+	await SceneManager.change_scene(next_scene.resource_path,next_scene_statement)
 
 func _set_dialogue_line(line: DialogueLine) -> void:
 	next_line_locked = true
@@ -55,6 +60,7 @@ func _set_dialogue_line(line: DialogueLine) -> void:
 		child.queue_free()
 	dialogue_label.dialogue_line = line
 	curr_line = line
+	dialogue_label.visible = curr_line != null
 	if curr_line == null:
 		return
 	_set_character()

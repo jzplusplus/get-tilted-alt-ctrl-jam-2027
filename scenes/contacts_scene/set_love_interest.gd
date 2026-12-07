@@ -15,4 +15,4 @@ extends Area2D
 
 func button_a_clicked() -> void:
 	CharacterManager.love_interest = love_interest
-	SceneManager.change_scene("res://scenes/at_the_door_scene/at_the_door_scene.tscn", "You call up " + CharacterManager.get_info()['first_name'] + ", and set up a date.")
+	SceneManager.change_scene("res://scenes/at_the_door_scene/at_the_door_scene.tscn", "You text " + CharacterManager.get_info()['first_name'] + " and tell them you're on your way over.")

@@ -87,7 +87,7 @@ text = "Cutie"
 text = "(745) 658-2947"
 
 [node name="Button" parent="phone/MarginContainer/VBoxContainer/Cutie contact" index="1" unique_id=2027215961]
-love_interest = 3
+love_interest = 4
 
 [node name="Andros contact" parent="phone/MarginContainer/VBoxContainer" unique_id=322829702 instance=ExtResource("2_wkea3")]
 layout_mode = 2
