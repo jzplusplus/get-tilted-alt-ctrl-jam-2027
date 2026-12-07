@@ -3,14 +3,14 @@
 [ext_resource type="Script" uid="uid://dbk5h04s6luw6" path="res://nodes/play_button/play_button.gd" id="1_v1i4x"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vfskp"]
-size = Vector2(309, 133)
+size = Vector2(248.75, 77)
 
 [node name="PlayButton" type="RigidBody2D" unique_id=793759497]
 input_pickable = true
 script = ExtResource("1_v1i4x")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=77642402]
-position = Vector2(80.5, 37.5)
+position = Vector2(-0.375, -8.5)
 shape = SubResource("RectangleShape2D_vfskp")
 
 [node name="PlayButton" type="Button" parent="." unique_id=380521360]
@@ -25,10 +25,10 @@ offset_right = 81.0
 offset_bottom = 48.0
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(2, 2)
 size_flags_horizontal = 4
 offset_transform_rotation = 0.036651913
 offset_transform_visual_only = false
+theme_override_font_sizes/font_size = 96
 text = "PLAY
 "
 flat = true

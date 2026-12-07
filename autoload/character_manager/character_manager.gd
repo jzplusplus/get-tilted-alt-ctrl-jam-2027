@@ -61,13 +61,20 @@ var info := {
 	Character.TREE: {
 		'first_name': 'Tree',
 		'last_name': 'Brancherton',
-		'utterance_streams': [ # J
-			preload("uid://chmmcir1lk6cm"),
-			preload("uid://bx20ocw851wo"),
-			preload("uid://lbbusc13kw4v"),
-			preload("uid://bswnkr4y5lq7h"),
-			preload("uid://d3ul00on4c80e"),
-			preload("uid://bj28bpgyxacmk"),
+		'utterance_streams': [ # M
+			#preload("uid://da33ijha4tjw3"),
+			#preload("uid://ccv4w2ylxpndo"),
+			#preload("uid://biveetmj6go34"),
+			#preload("uid://70qarlgrbknc"),
+			# K
+			preload("uid://ctomoce2bhc0o"),
+			preload("uid://dqr7ub21k0iaf"),
+			preload("uid://c230dokjfckf6"),
+			preload("uid://cpqe8b1ea64tl"),
+			preload("uid://c4pelxxy88j5"),
+			preload("uid://w5fbn0k8n6u2"),
+			preload("uid://brigxh3e3qn5x"),
+			
 		],
 		'mood_textures': {
 			'alarm': preload("uid://dbjrky1875tqh"),
@@ -94,11 +101,13 @@ var info := {
 	Character.CUTIE: {
 		'first_name': 'Cutie',
 		'last_name': 'Pie',
-		'utterance_streams': [ # M
-			preload("uid://da33ijha4tjw3"),
-			preload("uid://ccv4w2ylxpndo"),
-			preload("uid://biveetmj6go34"),
-			preload("uid://70qarlgrbknc"),
+		'utterance_streams': [ # J
+			preload("uid://chmmcir1lk6cm"),
+			preload("uid://bx20ocw851wo"),
+			preload("uid://lbbusc13kw4v"),
+			preload("uid://bswnkr4y5lq7h"),
+			preload("uid://d3ul00on4c80e"),
+			preload("uid://bj28bpgyxacmk"),
 		],
 		'mood_textures': {
 			'alarm': preload("uid://dauj65eqtibnd"),

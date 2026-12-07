@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://cpns50rfkroef" path="res://nodes/dialogue/dialogue_overlay/dialogue_overlay.tscn" id="1_m2kcc"]
 [ext_resource type="Texture2D" uid="uid://7xfqi7mpg26o" path="res://third_party/Spiral Atlas VN House Backgrounds/entrance.jpg" id="1_xqpkc"]
 
-[node name="DialogueScene" type="Node2D" unique_id=1892928480]
+[node name="DialogueScene2" type="Node2D" unique_id=1892928480]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=801267540]
 layer = -100
@@ -26,3 +26,4 @@ grow_vertical = 2
 color = Color(0, 0, 0, 0.45882353)
 
 [node name="DialogueOverlay" parent="." unique_id=2080183496 instance=ExtResource("1_m2kcc")]
+next_scene_statement = "Some time later..."

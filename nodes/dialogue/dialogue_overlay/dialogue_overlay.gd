@@ -4,10 +4,11 @@ extends Node2D
 @export var margin := 200
 @export var next_scene: PackedScene
 @export var next_scene_statement := 'Some time later...'
-@export var utterance_speed := 1.0
+@export var utterance_speed := 0.5
+var utterance_amount := 0.0
 
 @onready var dialogue_label: DialogueLabel = $CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/DialogueLabel
-@onready var response_label: RichTextLabel = $CanvasLayer/CenterContainer/RichTextLabel
+@onready var response_label: RichTextLabel = $CanvasLayer/CenterContainer/Label
 
 var curr_line: DialogueLine = null
 var dialogue_response_body_scene: PackedScene = preload("res://nodes/dialogue/dialogue_response_body_2d/dialogue_response_body_2d.tscn")
@@ -25,9 +26,14 @@ func _ready() -> void:
 	_set_dialogue_line(curr_line)
 
 func _on_spoke(letter: String, letter_index: int, speed: float) -> void:
+	var skip := false
 	if !letter_regexp.search(letter):
-		return
-	if letter_index % int(1 / utterance_speed) > 0:
+		skip = true
+	if utterance_amount > 0 && utterance_amount < 1.0:
+		skip = true
+	utterance_amount = fmod(utterance_amount + utterance_speed, 1.0)
+	utterance_amount += utterance_speed
+	if skip:
 		return
 	var ch := CharacterManager.get_character_by_first_name(curr_line.character)
 	var utterances: Array = CharacterManager.get_info(ch)['utterance_streams']
