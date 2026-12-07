@@ -94,12 +94,17 @@ var info := {
 	set(value):
 		if value != love_interest:
 			love_interest = value
+			curr_mood = 'neutral'
 			love_interest_changed.emit()
 
 var curr_mood := 'neutral'
 
 func _ready() -> void:
-	love_interest = Character.values().pick_random()
+	love_interest = [
+		Character.ANDROS, 
+		Character.VICTORIA, 
+		Character.TREE,
+	].pick_random()
 
 func get_info(character: Character = love_interest) -> Dictionary:
 	return info.get(character)

@@ -12,6 +12,8 @@ var dialogue_response_body_scene: PackedScene = preload("res://nodes/dialogue/di
 
 var next_line_locked := false
 
+var selected_responses := {}
+
 func _ready() -> void:
 	DialogueManager.dialogue_ended.connect(_go_to_next_scene)
 	dialogue_label.spoke.connect(_on_spoke)
@@ -66,13 +68,14 @@ func _set_dialogue_line(line: DialogueLine) -> void:
 	next_line_locked = false
 
 func _set_character() -> void:
-	var mood := 'neutral'
 	if curr_line.has_tag('mood'):
-		mood = curr_line.get_tag_value('mood')
+		CharacterManager.curr_mood = curr_line.get_tag_value('mood')
 	var ch := CharacterManager.get_character_by_first_name(curr_line.character)
-	$CanvasLayer2/MarginContainer2/CharacterRect.texture = CharacterManager.get_texture(ch, mood)
+	$CanvasLayer2/MarginContainer2/CharacterRect.texture = CharacterManager.get_texture(ch, CharacterManager.curr_mood)
 
 func _spawn_response(response: DialogueResponse) -> void:
+	if selected_responses.has(response.id) && response.has_tag('one_time'):
+		return
 	var node: DialogueResponseBody2D = dialogue_response_body_scene.instantiate()
 	node.dialogue_response = response
 	node.global_position = _random_screen_position()
@@ -82,8 +85,15 @@ func _spawn_response(response: DialogueResponse) -> void:
 func _on_response_clicked(response: DialogueResponse) -> void:
 	if next_line_locked:
 		return
+	if response.has_tag('mood'):
+		CharacterManager.curr_mood = response.get_tag_value('mood')
 	curr_line = await DialogueManager.get_next_dialogue_line(dialogue, response.next_id)
 	_set_dialogue_line(curr_line)
+	selected_responses[response.id] = true
+	if response.has_tag('awk'):
+		var awk = float(response.get_tag_value('awk'))
+		print('Awkward: %d' % [awk])
+		AwkwardManager.awkward_score += awk
 
 func _random_screen_position() -> Vector2:
 	var screen_size := get_viewport().get_window().size

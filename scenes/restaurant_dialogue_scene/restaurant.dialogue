@@ -1,11 +1,19 @@
 ~ start
-Nathan: [[Hi|Hello|Howdy]], this is some dialogue.
-Nathan: Here are some choices.
-- First one
-	Nathan: You picked the first one.
-- Second one
-	Nathan: You picked the second one.
-- Start again => start
-- End the conversation => END
-Nathan: For more information see the online documentation.
+I'm enjoying my food, but can I have some of your steak and potatoes?
+- [#mood=approval] Of course!
+	- [#awk=-50] Here, have some! => END
+	- [#mood=love] Go ahead. => more
+- [#mood=angry,#size=2,#awk=50] No way in hell!
+	I had to order a second quiche because you ate every crumb of mine! [b][shake]That's just not fair![/shake][/b]
+	- [#mood=bloodshot,#awk=50] I have a refined palate
+		You're a total jerk! [shake][b]I'M HAVING SOME OF THAT STEAK AND YOU'RE GONNA FEED IT TO ME![/b][/shake] => END
+	- [#mood=approval] Fine! Take some! => more
+	- [#mood=angry] I'll give you some then! => END
 => END
+
+~ more
+[wave][[Yummo!|Mmmmph!|*burp*|Tasty!|So good!]][/wave] [[You know,|Hey,|Just a thought, but|Don't you think]] it'd be [[kind of|pretty|really]] cute if you fed me some
+- [#awk=10] Sure... => END
+- I'd love to! => END
+- [#awk=25,#mood=tired] No. Feed yourself.
+	[[Ok|Alright|But... fine]]... => more

@@ -1,24 +1,57 @@
 ~ start
 Door: [rainbow][/rainbow]
-- *Knock knock*
-	Door: ... => dialogue
-- *wait* => start
-- *fidget* => start
-~ dialogue
-Hello?
-- [#awk=-1] Hi! I'm here.
-- [#awk=10,#size=1.5] Erm... => dialogue
-- [#awk=20,#size=1.5] What is this game about?
+- [b]*Knock knock*[/b]
+	Door: [shake]...[/shake] => intro
+- [#awk=10] [wave][fade length=7]*wait*[/fade][/wave] => start
+- [#awk=20] [shake]*fidget*[/shake] => start
+
+~ intro
+[[Hello?|Hi.|Yeah?]]
+~ skip_intro
+- [#mood=approval] Hi! I'm here. => ask_out
+- [#awk=10,#size=1.5,#mood=skeptical] Erm... => intro
+- [#awk=20,#size=1.5,#mood=tired,#one_time] What is this game about?
 	Uhh... that's kind of a weird thing to say. Are playing games with me?
-- [#awk=10,#size=2] I'm here.
-- [#awk=1,#size=2] Hello?
-- [#awk=20,#size=] Dinner. Now.
-	[#mood=disgust] ... Ok. Who are you?
-	- I'm the best. Let's go out.
-	- Sorry. That was weird.
-		I forgive you.
-- [#awk=100, #size=0.5] Goodbye.
-	[#mood=disgust] Goodbye then! => start
+	- [#size=2,#awk=5] I'm not playing!
+		Ok. Well I think you're trying to ask me out on a dinner date and then you're going to try to kiss me or something.
+		If you keep doing weird stuff, I'll judge you for it. => skip_intro
+	- [#size=2,#awk=10] Want to play some games?
+		[#mood=disgust] [fade length=22]That's so freakin' hot[/fade] Ew. No. What do you want? => ask_out
+- [#awk=10,#size=1.5,#one_time] I'm here.
+	[#mood=tired] I see that. => ask_out
+- [#awk=1,#size=2,#mood=skeptical] Hello? => intro
+- [#awk=20,#size=2,#mood=angry,#one_time] Dinner. Now.
+	... Look. You're being weird.
+	- [#mood=bloodshot,#awk=50] I'm the best. Let's go out.
+		[shake]WHAT!?[/shake] Who do you think you are!?
+		[#mood=angry] Door: ! => start
+	- [#mood=skeptical] Sorry. That was weird.
+		I forgive you. => ask_out
+- [#awk=100, #size=2, #mood=alarm,#one_time] Goodbye.
+	Goodbye then! => start
 => END
 
-"That's so freaking hot"
+~ ask_out
+[wave]Sooooooo[/wave] what's up?
+- [#mood=approval,#awk=-20] I'll buy you dinner.
+	[#mood=love] That's so [rainbow]nice[/rainbow] of you! I'm [wave]famished[/wave]! I'll go grab my stuff. => END
+- [#mood=skeptical,#awk=10] You buy me dinner?
+	[tornado]Woooooooooww.[/tornado] You're pretty... confident. Aren't you?
+	- [#awk=5,#mood=tired] [b]Yes I am![/b]
+		Fine. Let's just get this over with... => END
+	- [#awk=10,#mood=skeptical] Uhhh. No?
+		Now I'm just lost. What are you doing? You're acting like you're just rotating objects in your head and hoping for the best.
+		- [#mood=angry] Exactly!
+			You need help. Let's go eat and we can sort out the bill later. => END
+	- [#awk=-10,#mood=neutral] Jus' kidding!
+		Ok, well I'm pretty hungry. So give me a few minutes to get ready and we can go. => END
+- [#mood=skeptical,#awk=25] [wave]Someone[/wave] buy us dinner?
+	Are you trying to ask me out to dinner? In the weirdest way I can think of?
+	- [#mood=neutral] Yes I am.
+		You're just lucky that I'm hungry. => END
+	- [#size=2,#awk=15,#mood=alarm] I'm manifesting food.
+		Uh...
+		[#mood=tired] I'll get you some food and then I can get you some professional help. => END 
+	- [#awk=50,#mood=disgust,#one_time] You'll see.
+		I'm going to close the door now and you can try this conversation again. => start
+=> END
