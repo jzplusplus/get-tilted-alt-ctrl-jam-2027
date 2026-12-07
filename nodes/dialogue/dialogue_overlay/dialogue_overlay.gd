@@ -40,11 +40,11 @@ func _process(_delta: float) -> void:
 			await _set_dialogue_line(curr_line)
 		
 func go_to_next_scene() -> void:
-	await SceneManager.change_scene(next_scene.resource_path)
+	await SceneManager.change_scene(next_scene.resource_path, 'asdf')
 
 func _go_to_next_scene(_resource: DialogueResource) -> void:
 	assert(next_scene, 'next_scene must exist!')
-	await SceneManager.change_scene(next_scene.resource_path)
+	await SceneManager.change_scene(next_scene.resource_path,'jkl;')
 
 func _set_dialogue_line(line: DialogueLine) -> void:
 	next_line_locked = true

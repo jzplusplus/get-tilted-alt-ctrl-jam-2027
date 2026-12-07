@@ -11,4 +11,4 @@ func button_b_clicked() -> bool:
 	return true
 
 func clicked() -> void:
-	SceneManager.change_scene(next_scene.resource_path)
+	SceneManager.change_scene(next_scene.resource_path, 'Ready for your first date? Remember: just act normal.')
