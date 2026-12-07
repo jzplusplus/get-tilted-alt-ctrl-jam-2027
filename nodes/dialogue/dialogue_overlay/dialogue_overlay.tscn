@@ -97,3 +97,4 @@ vertical_alignment = 1
 [node name="Bounds" parent="." unique_id=1223948881 instance=ExtResource("6_ujoka")]
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1785532317]
+bus = &"Voices"

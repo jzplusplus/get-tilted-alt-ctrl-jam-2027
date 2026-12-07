@@ -27,10 +27,12 @@ func _ready() -> void:
 func _init_sfx() -> void:
 	for i in sfx_player_count:
 		var player = AudioStreamPlayer2D.new()
+		player.bus = &"SFX"
 		sfx_players_node.add_child(player)
 		sfx_players.push_back(player)
 	for i in sfx_player_count:
 		var player = AudioStreamPlayer3D.new()
+		player.bus = &"SFX"
 		sfx_players_node.add_child(player)
 		sfx_players_3d.push_back(player)
 
