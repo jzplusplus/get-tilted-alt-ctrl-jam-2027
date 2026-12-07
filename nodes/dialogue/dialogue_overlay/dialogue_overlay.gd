@@ -7,6 +7,7 @@ extends Node2D
 @export var utterance_speed := 1.0
 
 @onready var dialogue_label: DialogueLabel = $CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/DialogueLabel
+@onready var response_label: RichTextLabel = $CanvasLayer/CenterContainer/RichTextLabel
 
 var curr_line: DialogueLine = null
 var dialogue_response_body_scene: PackedScene = preload("res://nodes/dialogue/dialogue_response_body_2d/dialogue_response_body_2d.tscn")
@@ -98,7 +99,17 @@ func _on_response_clicked(response: DialogueResponse) -> void:
 	_set_character()
 	curr_line = await DialogueManager.get_next_dialogue_line(dialogue, response.next_id)
 	_set_dialogue_line(curr_line)
+	_show_response(response)
 	selected_responses[response.id] = true
+
+func _show_response(response: DialogueResponse) -> void:
+	response_label.text = response.text
+	response_label.visible = true
+	response_label.modulate = Color.WHITE
+	var t := create_tween().parallel()
+	var duration := 2.0
+	t.tween_property(response_label, ^'modulate', Color.TRANSPARENT, duration)
+	
 
 func _random_screen_position() -> Vector2:
 	var screen_size := get_viewport().get_window().size
