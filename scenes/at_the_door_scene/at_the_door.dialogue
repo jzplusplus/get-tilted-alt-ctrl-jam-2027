@@ -1,19 +1,24 @@
 ~ start
-Andros: Hello?
-- Hi!
-- Erm...
-- What is this game about?
-- I'm here.
-- Hello?
-- Dinner. Now. => disgust
-- [#size=0.5] Goodbye.
+Door: [rainbow][/rainbow]
+- *Knock knock*
+	Door: ... => dialogue
+- *wait* => start
+- *fidget* => start
+~ dialogue
+Hello?
+- [#awk=-1] Hi! I'm here.
+- [#awk=10,#size=1.5] Erm... => dialogue
+- [#awk=20,#size=1.5] What is this game about?
+	Uhh... that's kind of a weird thing to say. Are playing games with me?
+- [#awk=10,#size=2] I'm here.
+- [#awk=1,#size=2] Hello?
+- [#awk=20,#size=] Dinner. Now.
+	[#mood=disgust] ... Ok. Who are you?
+	- I'm the best. Let's go out.
+	- Sorry. That was weird.
+		I forgive you.
+- [#awk=100, #size=0.5] Goodbye.
+	[#mood=disgust] Goodbye then! => start
 => END
 
 "That's so freaking hot"
-
-~ disgust
-[#mood=disgust] ... Ok. Who are you?
-- I'm the best. Let's go out.
-- Sorry. That was weird.
-	I forgive you.
-=> END

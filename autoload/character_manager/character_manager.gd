@@ -6,6 +6,7 @@ enum Character {
 	ANDROS,
 	VICTORIA,
 	TREE,
+	DOOR,
 }
 
 var info := {
@@ -42,11 +43,16 @@ var info := {
 			preload("uid://70qarlgrbknc"),
 		],
 		'mood_textures': {
-			'neutral': preload("uid://jg0k6hb3xucn"),
-			'tired': preload("uid://ddw6ibfreuquw"),
-			'angry': preload("uid://vmpfmjejwy6i"),
-			'skeptical': preload("uid://dauj65eqtibnd"),
-			'bloodshot': preload("uid://crsmhnvk2kcft"),
+			'alarm': preload("uid://c8x5vde6kj0kg"),
+			'angry': preload("uid://dxecvsif45t2x"),
+			'approval': preload("uid://d4ix6bfm3w8xo"),
+			'bloodshot': preload("uid://dxndak6p26343"),
+			'disgust': preload("uid://cfk08k8nlsyxc"),
+			'kissing': preload("uid://dlvxtpiufhsu5"),
+			'love': preload("uid://bw8nl1torl7ow"),
+			'neutral': preload("uid://ccci5xyv12vt2"),
+			'skeptical': preload("uid://dh72fysuebtd"),
+			'tired': preload("uid://dsi20hq6jx7j2"),
 		}
 	},
 	Character.TREE: {
@@ -61,24 +67,48 @@ var info := {
 			preload("uid://bj28bpgyxacmk"),
 		],
 		'mood_textures': {
-			# Placeholders. Replace later
-			'neutral': preload("uid://bdhoe6clgyjpt"),
-			'tired': preload("uid://ijfmhhf5b34p"),
-			'angry': preload("uid://bifpptby62qxr"),
+			'alarm': preload("uid://dbjrky1875tqh"),
+			'angry': preload("uid://ddt7ky36b3njk"),
+			'approval': preload("uid://1g54cmrp1khu"),
+			'bloodshot': preload("uid://b4ucfytepoxsf"),
+			'disgust': preload("uid://7gufe00tt1qj"),
+			'kissing': preload("uid://botixaxosfda5"),
+			'love': preload("uid://dc3q5gkryal1g"),
+			'neutral': preload("uid://bmbfeyhrc5ld3"),
+			'skeptical': preload("uid://cb6ypxnhc6ifl"),
+			'tired': preload("uid://cflgxckrhdioo"),
 		}
 	},
+	Character.DOOR: {
+		'first_name': 'Door',
+		'utterance_streams': [
+			preload("uid://bos27c75yroca")
+		],
+		'mood_textures': {
+			'neutral': preload("uid://g7p2lb55mbjq"),
+		}
+	}
 }
 
-# TODO randomize initial character
-#@onready var love_interest: Character = Character.values().pick_random():
 @onready var love_interest: Character = Character.ANDROS:
 	set(value):
 		if value != love_interest:
 			love_interest = value
 			love_interest_changed.emit()
 
-func get_info(character: Character = love_interest) -> Dictionary:
-	return info.get(character, info[Character.ANDROS])
+var curr_mood := 'neutral'
 
-func get_texture(character: Character = love_interest, mood: String = 'neutral') -> Texture2D:
+func _ready() -> void:
+	love_interest = Character.values().pick_random()
+
+func get_info(character: Character = love_interest) -> Dictionary:
+	return info.get(character)
+
+func get_texture(character: Character = love_interest, mood: String = curr_mood) -> Texture2D:
 	return get_info(character)['mood_textures'].get(mood, get_info(character)['mood_textures']['neutral'])
+
+func get_character_by_first_name(first_name: String) -> Character:
+	for ch in Character.values():
+		if get_info(ch).get('first_name') == first_name:
+			return ch
+	return love_interest

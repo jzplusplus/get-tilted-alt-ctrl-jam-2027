@@ -21,7 +21,8 @@ func _ready() -> void:
 func _on_spoke(letter: String, letter_index: int, speed: float) -> void:
 	if letter_index % int(1 / utterance_speed) > 0:
 		return
-	var utterances: Array = CharacterManager.get_info()['utterance_streams']
+	var ch := CharacterManager.get_character_by_first_name(curr_line.character)
+	var utterances: Array = CharacterManager.get_info(ch)['utterance_streams']
 	var utterance: AudioStream = utterances.pick_random()
 	$AudioStreamPlayer.stream = utterance
 	$AudioStreamPlayer.stop()
@@ -68,8 +69,8 @@ func _set_character() -> void:
 	var mood := 'neutral'
 	if curr_line.has_tag('mood'):
 		mood = curr_line.get_tag_value('mood')
-	var texture: Texture2D = CharacterManager.get_texture()
-	$Sprite2D.texture = texture
+	var ch := CharacterManager.get_character_by_first_name(curr_line.character)
+	$CanvasLayer2/MarginContainer2/CharacterRect.texture = CharacterManager.get_texture(ch, mood)
 
 func _spawn_response(response: DialogueResponse) -> void:
 	var node: DialogueResponseBody2D = dialogue_response_body_scene.instantiate()

@@ -1,14 +1,34 @@
 [gd_scene format=3 uid="uid://cpns50rfkroef"]
 
 [ext_resource type="Script" uid="uid://dw88l1okg5dv0" path="res://nodes/dialogue/dialogue_overlay/dialogue_overlay.gd" id="1_fyd3q"]
+[ext_resource type="Texture2D" uid="uid://cv7ifo1iiivhv" path="res://third_party/Pixel Art Door Pack/Door 1.png" id="2_ab47k"]
 [ext_resource type="Theme" uid="uid://bumvl8eswrm1i" path="res://ui/main_theme.tres" id="3_7pqeh"]
 [ext_resource type="Script" uid="uid://g32um0mltv5d" path="res://addons/dialogue_manager/nodes/dialogue_label/dialogue_label.gd" id="3_a36ws"]
-[ext_resource type="Texture2D" uid="uid://csso0t1kika8h" path="res://resources/sprites/characters/Andros Kerkylas/neutral.png" id="4_ujoka"]
 [ext_resource type="PackedScene" uid="uid://byyoscb8km3nu" path="res://nodes/cursor/cursor.tscn" id="5_balvb"]
 [ext_resource type="PackedScene" uid="uid://ba7igbrxk7ftv" path="res://nodes/bounds/bounds.tscn" id="6_ujoka"]
 
 [node name="DialogueOverlay" type="Node2D" unique_id=2080183496]
 script = ExtResource("1_fyd3q")
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=1522887068]
+layer = -1
+
+[node name="MarginContainer2" type="MarginContainer" parent="CanvasLayer2" unique_id=496770369]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 48
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="CharacterRect" type="TextureRect" parent="CanvasLayer2/MarginContainer2" unique_id=1333580717]
+layout_mode = 2
+texture = ExtResource("2_ab47k")
+expand_mode = 3
+stretch_mode = 5
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1208201059]
 
@@ -42,10 +62,6 @@ skip_action = &"ui_confirm"
 skip_pause_at_abbreviations = PackedStringArray("Mr", "Mrs", "Ms", "Dr", "etc", "eg", "ex")
 metadata/_custom_type_script = "uid://g32um0mltv5d"
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=902771135]
-position = Vector2(540, 339)
-texture = ExtResource("4_ujoka")
-
 [node name="Responses" type="Node2D" parent="." unique_id=406279878]
 
 [node name="Cursor" parent="." unique_id=847940807 instance=ExtResource("5_balvb")]
@@ -53,4 +69,3 @@ texture = ExtResource("4_ujoka")
 [node name="Bounds" parent="." unique_id=1223948881 instance=ExtResource("6_ujoka")]
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1785532317]
-bus = &"Voices"
