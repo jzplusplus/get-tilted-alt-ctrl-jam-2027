@@ -23,7 +23,9 @@ func change_scene(path: String, message: String) -> void:
 	#job_counter.add_job(func(): await SoundManager.crossfade_music(null))
 	await job_counter.start_jobs()
 	await get_tree().create_timer(2.0).timeout
-	get_tree().change_scene_to_file(path)
+	var err := get_tree().change_scene_to_file(path)
+	if err != OK:
+		print("failed to change scene :( - ", err)
 	await fade_out()
 	get_tree().paused = false
 	label.text = ''
