@@ -1,0 +1,124 @@
+[gd_scene format=3 uid="uid://dpnoxmnn5shax"]
+
+[ext_resource type="Theme" uid="uid://cr2aeenrcj3lq" path="res://ui/contacts.tres" id="1_kptbv"]
+[ext_resource type="PackedScene" uid="uid://re568el518lk" path="res://scenes/contacts_scene/contact.tscn" id="2_wkea3"]
+[ext_resource type="Texture2D" uid="uid://jg0k6hb3xucn" path="res://resources/sprites/characters/cutie/face0.png" id="3_rlcdl"]
+[ext_resource type="Texture2D" uid="uid://cck77mtwuxog" path="res://resources/sprites/characters/Andros Kerkylas/approval.png" id="4_udq5k"]
+[ext_resource type="Texture2D" uid="uid://d4ix6bfm3w8xo" path="res://resources/sprites/characters/Victoria Valentine/approval.png" id="5_aarhd"]
+[ext_resource type="PackedScene" uid="uid://byyoscb8km3nu" path="res://nodes/cursor/cursor.tscn" id="6_co42s"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v1ik0"]
+bg_color = Color(1, 0.5372549, 1, 1)
+border_width_left = 16
+border_width_top = 16
+border_width_right = 16
+border_width_bottom = 16
+border_color = Color(1, 0, 1, 1)
+corner_radius_top_left = 64
+corner_radius_top_right = 64
+corner_radius_bottom_right = 64
+corner_radius_bottom_left = 64
+
+[node name="ContactsScene" type="Control" unique_id=788118889]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_kptbv")
+
+[node name="background" type="ColorRect" parent="." unique_id=1430778482]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.47902364, 0, 0.20421517, 1)
+
+[node name="phone" type="PanelContainer" parent="." unique_id=1567732504]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -238.5
+offset_top = -275.0
+offset_right = 238.5
+offset_bottom = 525.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_kptbv")
+theme_override_styles/panel = SubResource("StyleBoxFlat_v1ik0")
+
+[node name="MarginContainer" type="MarginContainer" parent="phone" unique_id=1280762930]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="phone/MarginContainer" unique_id=831293108]
+layout_mode = 2
+theme = ExtResource("1_kptbv")
+theme_override_constants/separation = 10
+metadata/_edit_use_anchors_ = true
+
+[node name="Tree contact" parent="phone/MarginContainer/VBoxContainer" unique_id=975951385 instance=ExtResource("2_wkea3")]
+layout_mode = 2
+
+[node name="Label" parent="phone/MarginContainer/VBoxContainer/Tree contact/MarginContainer 1/HBoxContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(975951385, 1375504847) index="0" unique_id=1872691839]
+text = "Tree Brancherson"
+
+[node name="Label2" parent="phone/MarginContainer/VBoxContainer/Tree contact/MarginContainer 1/HBoxContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(975951385, 1375504847) index="1" unique_id=296290061]
+text = "(298) 903-796"
+
+[node name="Button" parent="phone/MarginContainer/VBoxContainer/Tree contact" index="1" unique_id=2027215961]
+love_interest = 2
+
+[node name="Cutie contact" parent="phone/MarginContainer/VBoxContainer" unique_id=594111698 instance=ExtResource("2_wkea3")]
+layout_mode = 2
+
+[node name="TextureRect" parent="phone/MarginContainer/VBoxContainer/Cutie contact/MarginContainer 1/HBoxContainer/PanelContainer" parent_id_path=PackedInt32Array(594111698, 1487022953) index="0" unique_id=600480374]
+texture = ExtResource("3_rlcdl")
+
+[node name="Label" parent="phone/MarginContainer/VBoxContainer/Cutie contact/MarginContainer 1/HBoxContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(594111698, 1375504847) index="0" unique_id=1872691839]
+text = "Cutie"
+
+[node name="Label2" parent="phone/MarginContainer/VBoxContainer/Cutie contact/MarginContainer 1/HBoxContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(594111698, 1375504847) index="1" unique_id=296290061]
+text = "(745) 658-2947"
+
+[node name="Button" parent="phone/MarginContainer/VBoxContainer/Cutie contact" index="1" unique_id=2027215961]
+love_interest = 3
+
+[node name="Andros contact" parent="phone/MarginContainer/VBoxContainer" unique_id=322829702 instance=ExtResource("2_wkea3")]
+layout_mode = 2
+
+[node name="TextureRect" parent="phone/MarginContainer/VBoxContainer/Andros contact/MarginContainer 1/HBoxContainer/PanelContainer" parent_id_path=PackedInt32Array(322829702, 1487022953) index="0" unique_id=600480374]
+texture = ExtResource("4_udq5k")
+
+[node name="Label" parent="phone/MarginContainer/VBoxContainer/Andros contact/MarginContainer 1/HBoxContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(322829702, 1375504847) index="0" unique_id=1872691839]
+text = "Andros Kerkylos"
+
+[node name="Label2" parent="phone/MarginContainer/VBoxContainer/Andros contact/MarginContainer 1/HBoxContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(322829702, 1375504847) index="1" unique_id=296290061]
+text = "(948) 799-2453"
+
+[node name="Victoria contact" parent="phone/MarginContainer/VBoxContainer" unique_id=2064278351 instance=ExtResource("2_wkea3")]
+layout_mode = 2
+
+[node name="TextureRect" parent="phone/MarginContainer/VBoxContainer/Victoria contact/MarginContainer 1/HBoxContainer/PanelContainer" parent_id_path=PackedInt32Array(2064278351, 1487022953) index="0" unique_id=600480374]
+texture = ExtResource("5_aarhd")
+
+[node name="Label" parent="phone/MarginContainer/VBoxContainer/Victoria contact/MarginContainer 1/HBoxContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(2064278351, 1375504847) index="0" unique_id=1872691839]
+text = "Victoria Valentine"
+
+[node name="Label2" parent="phone/MarginContainer/VBoxContainer/Victoria contact/MarginContainer 1/HBoxContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(2064278351, 1375504847) index="1" unique_id=296290061]
+text = "(853) 386-2558"
+
+[node name="Button" parent="phone/MarginContainer/VBoxContainer/Victoria contact" index="1" unique_id=2027215961]
+love_interest = 1
+
+[node name="Cursor" parent="." unique_id=847940807 instance=ExtResource("6_co42s")]
+
+[editable path="phone/MarginContainer/VBoxContainer/Tree contact"]
+[editable path="phone/MarginContainer/VBoxContainer/Cutie contact"]
+[editable path="phone/MarginContainer/VBoxContainer/Andros contact"]
+[editable path="phone/MarginContainer/VBoxContainer/Victoria contact"]

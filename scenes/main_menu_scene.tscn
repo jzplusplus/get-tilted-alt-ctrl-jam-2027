@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://1ggog1u2mykf" path="res://nodes/play_button/play_button.tscn" id="2_sb6w7"]
 [ext_resource type="PackedScene" uid="uid://ba7igbrxk7ftv" path="res://nodes/bounds/bounds.tscn" id="2_yj20m"]
 [ext_resource type="PackedScene" uid="uid://byyoscb8km3nu" path="res://nodes/cursor/cursor.tscn" id="3_7hcs8"]
-[ext_resource type="PackedScene" uid="uid://mkgpl10wiw6d" path="res://scenes/at_the_door_scene/at_the_door_scene.tscn" id="4_yj20m"]
+[ext_resource type="PackedScene" uid="uid://dpnoxmnn5shax" path="res://scenes/contacts_scene/contacts_scene.tscn" id="4_yj20m"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_fn5af"]
 
@@ -77,15 +77,17 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -282.0
+offset_left = -306.0
 offset_top = -87.0
-offset_right = 283.0
+offset_right = 307.0
 offset_bottom = 88.0
 grow_horizontal = 2
 grow_vertical = 2
+pivot_offset = Vector2(289, -438)
 offset_transform_rotation = -0.06981317
 accessibility_name = "Title Label"
 accessibility_description = "Love Games"
+theme_type_variation = &"HeaderMedium"
 text = "♥GAMES"
 label_settings = SubResource("LabelSettings_7hcs8")
 horizontal_alignment = 1

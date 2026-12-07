@@ -1,0 +1,23 @@
+[gd_resource type="Theme" format=3 uid="uid://cr2aeenrcj3lq"]
+
+[ext_resource type="FontFile" uid="uid://di6qpky6evxy5" path="res://third_party/Peaberry-Font-v2.0/Peaberry Font Family/Peaberry Base/PeaberryBase.woff2" id="1_uy82m"]
+[ext_resource type="FontFile" uid="uid://cqc2nukp57jjk" path="res://third_party/Peaberry-Font-v2.0/Peaberry Font Family/Peaberry Base/PeaberryBase.ttf" id="2_1g0wv"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7gg8o"]
+bg_color = Color(1, 0.7647059, 1, 1)
+corner_radius_top_left = 40
+corner_radius_top_right = 40
+corner_radius_bottom_right = 40
+corner_radius_bottom_left = 40
+
+[resource]
+default_font = ExtResource("2_1g0wv")
+default_font_size = 32
+Label/constants/outline_size = 16
+Label/font_sizes/font_size = 28
+Label/fonts/font = ExtResource("1_uy82m")
+MarginContainer/constants/margin_bottom = 16
+MarginContainer/constants/margin_left = 16
+MarginContainer/constants/margin_right = 16
+MarginContainer/constants/margin_top = 16
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_7gg8o")

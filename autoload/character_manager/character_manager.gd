@@ -1,5 +1,7 @@
 extends Node
 
+class_name CharacterManager_
+
 signal love_interest_changed()
 
 enum Character {
@@ -7,6 +9,7 @@ enum Character {
 	VICTORIA,
 	TREE,
 	DOOR,
+	CUTIE,
 }
 
 var info := {
@@ -86,6 +89,28 @@ var info := {
 		],
 		'mood_textures': {
 			'neutral': preload("uid://g7p2lb55mbjq"),
+		}
+	},
+	Character.CUTIE: {
+		'first_name': 'Cutie',
+		'last_name': 'Pie',
+		'utterance_streams': [ # M
+			preload("uid://da33ijha4tjw3"),
+			preload("uid://ccv4w2ylxpndo"),
+			preload("uid://biveetmj6go34"),
+			preload("uid://70qarlgrbknc"),
+		],
+		'mood_textures': {
+			'alarm': preload("uid://dauj65eqtibnd"),
+			'angry': preload("uid://vmpfmjejwy6i"),
+			'approval': preload("uid://jg0k6hb3xucn"),
+			'bloodshot': preload("uid://crsmhnvk2kcft"),
+			'disgust': preload("uid://dauj65eqtibnd"),
+			'kissing': preload("uid://ddw6ibfreuquw"),
+			'love': preload("uid://jg0k6hb3xucn"),
+			'neutral': preload("uid://jg0k6hb3xucn"),
+			'skeptical': preload("uid://dauj65eqtibnd"),
+			'tired': preload("uid://dauj65eqtibnd"),
 		}
 	}
 }
