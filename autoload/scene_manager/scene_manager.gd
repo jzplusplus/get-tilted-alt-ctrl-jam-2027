@@ -19,7 +19,7 @@ func _ready() -> void:
 	fade_out()
 
 func _process(_delta: float) -> void:
-	if Input.is_action_pressed(&"ui_cancel"):
+	if not OS.has_feature("web") and Input.is_action_pressed(&"ui_cancel"):
 		get_tree().quit()
 
 func change_scene(path: String, message: String = '') -> void:
