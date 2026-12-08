@@ -34,6 +34,7 @@ var info := {
 			'neutral': preload("uid://csso0t1kika8h"),
 			'skeptical': preload("uid://bpqs25afdphms"),
 			'tired': preload("uid://5qg5fism8pmv"),
+			'mouth': preload("uid://cvvdvuq1r3olj"),
 		}
 	},
 	Character.VICTORIA: {
@@ -56,6 +57,7 @@ var info := {
 			'neutral': preload("uid://ccci5xyv12vt2"),
 			'skeptical': preload("uid://dh72fysuebtd"),
 			'tired': preload("uid://dsi20hq6jx7j2"),
+			'mouth': preload("uid://d4nc1bvn5a4g4"),
 		}
 	},
 	Character.TREE: {
@@ -87,6 +89,7 @@ var info := {
 			'neutral': preload("uid://bmbfeyhrc5ld3"),
 			'skeptical': preload("uid://cb6ypxnhc6ifl"),
 			'tired': preload("uid://cflgxckrhdioo"),
+			'mouth': preload("uid://cf6qski04xl1m"),
 		}
 	},
 	Character.DOOR: {
