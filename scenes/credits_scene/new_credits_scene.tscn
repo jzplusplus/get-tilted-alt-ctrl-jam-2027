@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://dchljuetghhg"]
+
+[ext_resource type="Script" uid="uid://dksxtxwqk8tks" path="res://scenes/credits_scene/credits.gd" id="1_7r270"]
+[ext_resource type="Script" uid="uid://cd74cw01uqs27" path="res://scenes/credits_scene/new_credits_scene.gd" id="1_vyfg0"]
+[ext_resource type="Texture2D" uid="uid://7xfqi7mpg26o" path="res://third_party/Spiral Atlas VN House Backgrounds/entrance.jpg" id="2_vyfg0"]
+
+[node name="NewCreditsScene" type="Node2D" unique_id=1994218045]
+script = ExtResource("1_vyfg0")
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=151220183]
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer2" unique_id=127467079]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_vyfg0")
+expand_mode = 2
+
+[node name="ColorRect2" type="ColorRect" parent="CanvasLayer2" unique_id=1357876974]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.45882353)
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer2" unique_id=684764363]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.41960785)
+
+[node name="Credits" type="RichTextLabel" parent="CanvasLayer2" unique_id=1851508010]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 750.0
+offset_bottom = 1302.0
+grow_horizontal = 2
+grow_vertical = 2
+bbcode_enabled = true
+text = "[wave]DEV TEAM[/wave]
+
+jzplusplus
+toomanyteeth
+zig
+qntnt
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[wave]FONTS[/wave]
+
+Kaph Font
+
+Peaberry
+
+
+
+[wave]ASSETS[/wave]
+
+Pixel Art Door Pack
+
+Spiral Atlas VN House Backgrounds"
+horizontal_alignment = 1
+script = ExtResource("1_7r270")
