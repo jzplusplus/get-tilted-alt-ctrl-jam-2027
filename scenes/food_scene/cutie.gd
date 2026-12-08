@@ -4,9 +4,9 @@ var eaten_sfx: AudioStream = preload("res://resources/audio/sfx/burp.mp3")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	#CharacterManager.love_interest = CharacterManager_.Character.CUTIE
+	# Uncomment this to test food with different characters
+	# CharacterManager.love_interest = CharacterManager_.Character.CUTIE
 	$CutieFace.texture = CharacterManager.get_texture(CharacterManager.love_interest, 'kissing')
-	pass # Replace with function body.
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

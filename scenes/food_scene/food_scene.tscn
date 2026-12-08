@@ -23,23 +23,21 @@ var last_awkward := start_awkward
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	AwkwardManager.awkward_score_changed.connect(awkward)
-	pass # Replace with function body.
 
 # emotions
-			#'alarm': preload(\"uid://c8x5vde6kj0kg\"),
-			#'angry': preload(\"uid://dxecvsif45t2x\"),
-			#'approval': preload(\"uid://d4ix6bfm3w8xo\"),
-			#'bloodshot': preload(\"uid://dxndak6p26343\"),
-			#'disgust': preload(\"uid://cfk08k8nlsyxc\"),
-			#'kissing': preload(\"uid://dlvxtpiufhsu5\"),
-			#'love': preload(\"uid://bw8nl1torl7ow\"),
-			#'neutral': preload(\"uid://ccci5xyv12vt2\"),
-			#'skeptical': preload(\"uid://dh72fysuebtd\"),
-			#'tired': preload(\"uid://dsi20hq6jx7j2\"),
+	#'alarm': preload(\"uid://c8x5vde6kj0kg\"),
+	#'angry': preload(\"uid://dxecvsif45t2x\"),
+	#'approval': preload(\"uid://d4ix6bfm3w8xo\"),
+	#'bloodshot': preload(\"uid://dxndak6p26343\"),
+	#'disgust': preload(\"uid://cfk08k8nlsyxc\"),
+	#'kissing': preload(\"uid://dlvxtpiufhsu5\"),
+	#'love': preload(\"uid://bw8nl1torl7ow\"),
+	#'neutral': preload(\"uid://ccci5xyv12vt2\"),
+	#'skeptical': preload(\"uid://dh72fysuebtd\"),
+	#'tired': preload(\"uid://dsi20hq6jx7j2\"),
 
 func emote(emotion: String):
 	cutie_face.texture = CharacterManager.get_texture(CharacterManager.love_interest, emotion)
-
 
 func awkward():
 	# Be kind to the player and don't start the countdown until we get food in mouth 
