@@ -36,6 +36,8 @@ func _ready() -> void:
 	#'skeptical': preload(\"uid://dh72fysuebtd\"),
 	#'tired': preload(\"uid://dsi20hq6jx7j2\"),
 
+var last_emote = \"mouth\"
+
 func emote(emotion: String):
 	cutie_face.texture = CharacterManager.get_texture(CharacterManager.love_interest, emotion)
 
@@ -86,25 +88,41 @@ func awkward():
 	bored_texts.pick_random()
 	cutie_label.text = \"MmmmmMMmmmm!\"
 	emote('approval')
+	
+	var emotion := 1
+
 	for i in range(15):
 		last_awkward = AwkwardManager.awkward_score
 		await get_tree().create_timer(2.0).timeout
 		
 		var arr: Array
 		var refresh_arr: Array
+		
+		
 		if abs(AwkwardManager.awkward_score - last_awkward) < 10:
 			# not technically correct, could evenly gain and lose points, but whatever
 			arr = bored_texts
 			refresh_arr = bored_texts_init
 			emote('tired')
+			emotion = 0
 		elif AwkwardManager.awkward_score > last_awkward:
 			arr = bad_texts
 			refresh_arr = bad_texts_init
-			emote('alarm')
+			emotion = min(emotion, 0) - 1
+			if emotion < -2:
+				emote('bloodshot')
+			elif emotion < -1:
+				emote('angry')
+			else:
+				emote('alarm')
 		else:
 			arr = good_texts
 			refresh_arr = good_texts_init
-			emote('love')
+			emotion = max(emotion, 0) + 1
+			if emotion > 1:
+				emote('love')
+			else:
+				emote('approval')
 			
 		# Try not to pick the same item twice in a row
 		# Pull items out of the array one by one, fill it up again if we run out

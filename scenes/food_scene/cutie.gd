@@ -6,7 +6,7 @@ var eaten_sfx: AudioStream = preload("res://resources/audio/sfx/burp.mp3")
 func _ready() -> void:
 	# Uncomment this to test food with different characters
 	# CharacterManager.love_interest = CharacterManager_.Character.CUTIE
-	$CutieFace.texture = CharacterManager.get_texture(CharacterManager.love_interest, 'kissing')
+	$CutieFace.texture = CharacterManager.get_texture(CharacterManager.love_interest, 'mouth')
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
