@@ -214,7 +214,7 @@ script = ExtResource("10_en6db")
 [node name="Label3D" type="Label3D" parent="Cutie" unique_id=1514289425]
 transform = Transform3D(0.978758, 0, -0.2050192, 0, 1, 0, 0.2050192, 0, 0.978758, 3.9552324, 0.9374008, 1.1003686)
 pixel_size = 0.006
-alpha_cut = 3
+alpha_cut = 1
 alpha_antialiasing_mode = 2
 alpha_antialiasing_edge = 0.38
 text = "I don't know how
