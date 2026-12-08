@@ -20,6 +20,7 @@ func _ready() -> void:
 	t.tween_property(slider, "value", -AwkwardManager.awkward_score, 2.5)
 	t.play()
 	await get_tree().create_timer(2.0).timeout
+	print('next screen unlocked')
 	next_screen_locked = false
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -44,5 +45,11 @@ func _process(delta: float) -> void:
 		ok.modulate = FADED
 		bad.modulate = FADED
 		blocked.modulate = FADED
-	if !next_screen_locked && (Input.is_action_just_pressed(&"button_a") || Input.is_action_just_pressed(&"button_b")):
+
+func _input(event: InputEvent) -> void:
+	if next_screen_locked:
+		return
+	if event.is_action_pressed(&"button_a") || event.is_action_pressed(&"button_b"):
+		print('change scene')
+		print(next_scene.resource_path)
 		SceneManager.change_scene(next_scene.resource_path)
