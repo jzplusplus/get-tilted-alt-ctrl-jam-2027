@@ -5,6 +5,13 @@ extends Control
 
 var scene_root: Node = null
 
+# dumb hack from example code
+func _input(event: InputEvent) -> void:
+	# Needed to ensure mouse is captured on web build.
+	if event is InputEventMouseButton:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
 func _ready() -> void:
 	color_rect.modulate = Color.WHITE
 	label.text = ''
