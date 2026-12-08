@@ -23,10 +23,18 @@ func _input(event: InputEvent) -> void:
 	#if event is InputEventMouseButton:
 		#Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	pass
-func _ready() -> void:
+
+func _enter_tree() -> void:
 	#Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	print("enter tree")
 	Input.use_accumulated_input = false
-	pass
+
+func _exit_tree() -> void:
+	print("exit tree")
+	Input.use_accumulated_input = true
+	
+
+
 
 func _process(delta: float) -> void:
 	var mouse_velocity = Input.get_last_mouse_velocity()
