@@ -18,10 +18,28 @@ script/source = "extends Node3D
 var start_awkward := AwkwardManager.awkward_score
 var last_awkward := start_awkward
 @onready var cutie_label := get_node(\"Cutie/Label3D\")
+@onready var cutie_face := get_node(\"Cutie/CutieFace\")
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	AwkwardManager.awkward_score_changed.connect(awkward)
 	pass # Replace with function body.
+
+# emotions
+			#'alarm': preload(\"uid://c8x5vde6kj0kg\"),
+			#'angry': preload(\"uid://dxecvsif45t2x\"),
+			#'approval': preload(\"uid://d4ix6bfm3w8xo\"),
+			#'bloodshot': preload(\"uid://dxndak6p26343\"),
+			#'disgust': preload(\"uid://cfk08k8nlsyxc\"),
+			#'kissing': preload(\"uid://dlvxtpiufhsu5\"),
+			#'love': preload(\"uid://bw8nl1torl7ow\"),
+			#'neutral': preload(\"uid://ccci5xyv12vt2\"),
+			#'skeptical': preload(\"uid://dh72fysuebtd\"),
+			#'tired': preload(\"uid://dsi20hq6jx7j2\"),
+
+func emote(emotion: String):
+	cutie_face.texture = CharacterManager.get_texture(CharacterManager.love_interest, emotion)
+
 
 func awkward():
 	# Be kind to the player and don't start the countdown until we get food in mouth 
@@ -29,16 +47,18 @@ func awkward():
 		last_awkward = AwkwardManager.awkward_score
 		if last_awkward - 220 > start_awkward:
 			cutie_label.text = \"I'm gonna make you get\\non your knees and eat that.\"
+			emote('angry')
 		elif last_awkward - 150 > start_awkward:
 			cutie_label.text = \"You're doing this\\non purpose.\"
+			emote('disgust')
 		elif last_awkward - 100 > start_awkward:
 			cutie_label.text = \"Put it in my mouth,\\nnot the floor.\"
+			emote('skeptical')
 		return
 	# don't run this multiple times
 	AwkwardManager.awkward_score_changed.disconnect(awkward)
 
-
-	var bad_texts := [
+	var bad_texts_init := [
 		\"Wasteful!\",
 		\"Not the floor!\",
 		\"My steak!\",
@@ -47,7 +67,8 @@ func awkward():
 		\"This is kinda raw...\",
 		\"You've parsley\\nin your teeth.\"
 	]
-	var good_texts := [
+	var bad_texts = bad_texts_init.duplicate()
+	var good_texts_init := [
 		\"You're kinda cute.\",
 		\"I'd let you flash my ESP-32\",
 		\"You're saucy!\",
@@ -56,16 +77,44 @@ func awkward():
 		\"That's a forkful!\",
 		\"I'd take you\\nto nerd prom.\",
 	]
-	cutie_label.text = \"MmmmmMMmmmm!\"
-	for i in range(15):
-		await get_tree().create_timer(2.0).timeout
-		if AwkwardManager.awkward_score > start_awkward:
-			cutie_label.text = bad_texts.pick_random()
-		else:
-			# not bothering with neutral
-			cutie_label.text = good_texts.pick_random()
+	var good_texts = good_texts_init.duplicate()
+	var bored_texts_init := [
+		\"Food?\",
+		\"Please try.\",
+		\"Don't just sit there.\"
+	]
+	var bored_texts = bored_texts_init.duplicate()
 
-	
+	bored_texts.pick_random()
+	cutie_label.text = \"MmmmmMMmmmm!\"
+	emote('approval')
+	for i in range(15):
+		last_awkward = AwkwardManager.awkward_score
+		await get_tree().create_timer(2.0).timeout
+		
+		var arr: Array
+		var refresh_arr: Array
+		if abs(AwkwardManager.awkward_score - last_awkward) < 10:
+			# not technically correct, could evenly gain and lose points, but whatever
+			arr = bored_texts
+			refresh_arr = bored_texts_init
+			emote('tired')
+		elif AwkwardManager.awkward_score > last_awkward:
+			arr = bad_texts
+			refresh_arr = bad_texts_init
+			emote('alarm')
+		else:
+			arr = good_texts
+			refresh_arr = good_texts_init
+			emote('love')
+			
+		# Try not to pick the same item twice in a row
+		# Pull items out of the array one by one, fill it up again if we run out
+		# Blah blah, this can still happen on array refresh
+		if arr.is_empty():
+			arr = refresh_arr.duplicate()
+		var random_index = randi_range(0, arr.size() - 1)
+		cutie_label.text = arr.pop_at(random_index)
 	# What makes a man turn neutral? Lust for gold? Power?
 	# Or were you just born with a heart full of neutrality?
 	var s := \"Wow, I'm entirely neutral about you.\\nWanna kiss and change my mind?\"
@@ -105,9 +154,6 @@ script = SubResource("GDScript_rdun8")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=223430803]
 transform = Transform3D(1, 0, 0, 0, 0.9275423, 0.37371814, 0, -0.37371814, 0.9275423, 0.069969565, 1.3354526, 3.1015518)
-
-[node name="RightShoulder" type="StaticBody3D" parent="Camera3D" unique_id=1079272315]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6328106, 0, -0.63804525)
 
 [node name="Sprite3D" type="Sprite3D" parent="Camera3D" unique_id=1882145502]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, -11.02)
