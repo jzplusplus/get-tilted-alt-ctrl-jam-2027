@@ -2,7 +2,7 @@ extends Node
 
 signal awkward_score_changed()
 
-@export var awkward_score := 0:
+@export var awkward_score: float = 0.0:
 	set(value):
 		if awkward_score != value:
 			if value > awkward_score:
