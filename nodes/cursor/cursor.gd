@@ -21,6 +21,17 @@ func _physics_process(delta: float) -> void:
 	
 	linear_velocity += delta * mouse_velocity * speed
 	linear_velocity = linear_velocity * (1.0 - damping)
+
+func _process(_delta: float) -> void:
+	if Input.is_action_pressed(&"button_a") || Input.is_action_pressed(&"button_b"):
+		$Sprite2D.texture = texture_pressed
+	else:
+		$Sprite2D.texture = texture_normal
+	
+	if Input.is_action_just_pressed(&"button_a") || Input.is_action_just_pressed(&"button_b"):
+		SoundManager.play_sfx(pressed_sfx, global_position)
+	
+	mouse_velocity = Input.get_last_mouse_velocity()
 	
 	if Input.is_action_just_pressed(&"button_a"):
 		print('pressed')
@@ -41,14 +52,3 @@ func _physics_process(delta: float) -> void:
 			if area.has_method("button_b_clicked"):
 				if area.button_b_clicked():
 					return
-
-func _process(_delta: float) -> void:
-	if Input.is_action_pressed(&"button_a") || Input.is_action_pressed(&"button_b"):
-		$Sprite2D.texture = texture_pressed
-	else:
-		$Sprite2D.texture = texture_normal
-	
-	if Input.is_action_just_pressed(&"button_a") || Input.is_action_just_pressed(&"button_b"):
-		SoundManager.play_sfx(pressed_sfx, global_position)
-	
-	mouse_velocity = Input.get_last_mouse_velocity()

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c0qvjrxptkyjf"]
 
 [ext_resource type="Script" uid="uid://bdfbdrpp6eflt" path="res://scenes/ending_scene/ending_scene.gd" id="1_44k4e"]
-[ext_resource type="PackedScene" uid="uid://bmscmedcirccy" path="res://scenes/credits_scene/credits_scene.tscn" id="2_ttwmn"]
+[ext_resource type="PackedScene" uid="uid://dchljuetghhg" path="res://scenes/credits_scene/new_credits_scene.tscn" id="2_ttwmn"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_0eye1"]
 

@@ -2,67 +2,11 @@
 
 [ext_resource type="PackedScene" uid="uid://c6d2eu3asg2kb" path="res://scenes/base_dialogue_scene.tscn" id="1_0h1ag"]
 [ext_resource type="Resource" uid="uid://by6pcdqr5m67o" path="res://scenes/credits_scene/credits.dialogue" id="2_nv7u3"]
-[ext_resource type="Script" uid="uid://dksxtxwqk8tks" path="res://scenes/credits_scene/credits.gd" id="2_rjdm4"]
 [ext_resource type="PackedScene" uid="uid://cyqfo8l1rerng" path="res://scenes/main_menu_scene.tscn" id="3_8dh13"]
 
 [node name="DialogueScene" unique_id=1892928480 instance=ExtResource("1_0h1ag")]
 
 [node name="DialogueOverlay" parent="." index="1" unique_id=2080183496]
+visible = false
 dialogue = ExtResource("2_nv7u3")
 next_scene = ExtResource("3_8dh13")
-
-[node name="CanvasLayer2" type="CanvasLayer" parent="." index="2" unique_id=1687644183]
-
-[node name="ColorRect" type="ColorRect" parent="CanvasLayer2" index="0" unique_id=1055047829]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0, 0, 0, 0.41960785)
-
-[node name="Credits" type="RichTextLabel" parent="CanvasLayer2" index="1" unique_id=321566084]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = 750.0
-offset_bottom = 1302.0
-grow_horizontal = 2
-grow_vertical = 2
-bbcode_enabled = true
-text = "[wave]DEV TEAM[/wave]
-
-jzplusplus
-toomanyteeth
-zig
-qntnt
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-[wave]FONTS[/wave]
-
-Kaph Font
-
-Peaberry
-
-
-
-[wave]ASSETS[/wave]
-
-Pixel Art Door Pack
-
-Spiral Atlas VN House Backgrounds"
-horizontal_alignment = 1
-script = ExtResource("2_rjdm4")

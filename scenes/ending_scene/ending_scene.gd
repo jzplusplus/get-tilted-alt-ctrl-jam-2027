@@ -16,7 +16,7 @@ var next_screen_locked := true
 func _ready() -> void:
 	var t := create_tween()
 	t.bind_node(slider)
-	t.set_trans(Tween.TRANS_CUBIC)
+	t.set_trans(Tween.TRANS_CUBIC) 
 	t.tween_property(slider, "value", -AwkwardManager.awkward_score, 2.5)
 	t.play()
 	await get_tree().create_timer(2.0).timeout
