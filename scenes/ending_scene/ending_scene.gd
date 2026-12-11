@@ -1,10 +1,10 @@
 extends Control
 
-@onready var slider: VSlider = $VSlider
-@onready var great: Label = $great
-@onready var ok: Label = $ok
-@onready var bad: Label = $bad
-@onready var blocked: Label = $blocked
+@onready var slider: VSlider = %VSlider
+@onready var great: Label = %great
+@onready var ok: Label = %ok
+@onready var bad: Label = %bad
+@onready var blocked: Label = %blocked
 
 @export var next_scene: PackedScene
 

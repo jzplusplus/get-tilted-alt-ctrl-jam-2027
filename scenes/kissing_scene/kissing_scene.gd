@@ -16,6 +16,7 @@ var was_kissing := false
 func _ready() -> void:
 	$face.texture = neutral_texture
 	$Cursor.position = (get_viewport_rect().size/2) - Vector2(0, 200)
+	$lips.position.x = get_viewport_rect().size.x/2
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

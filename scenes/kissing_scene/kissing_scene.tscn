@@ -142,6 +142,8 @@ scale = Vector2(1, 1)
 
 [node name="Bounds" parent="." unique_id=1223948881 instance=ExtResource("10_axhex")]
 
+[node name="Node2D" type="Node2D" parent="." unique_id=762596057]
+
 [connection signal="area_entered" from="lips" to="." method="_on_lips_area_entered"]
 [connection signal="area_exited" from="lips" to="." method="_on_lips_area_exited"]
 

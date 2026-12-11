@@ -42,48 +42,65 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.19215687, 0, 0.10980392, 1)
 
-[node name="great" type="Label" parent="." unique_id=1662166706]
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1538500614]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Control" type="Control" parent="CenterContainer" unique_id=957924282]
+custom_minimum_size = Vector2(1152, 648)
+layout_mode = 2
+
+[node name="great" type="Label" parent="CenterContainer/Control" unique_id=1662166706]
+unique_name_in_owner = true
 modulate = Color(1, 1, 1, 0.1254902)
 layout_mode = 0
-offset_left = 212.0
-offset_top = 216.0
-offset_right = 984.0
-offset_bottom = 253.0
+offset_left = 233.0
+offset_top = 207.0
+offset_right = 1005.0
+offset_bottom = 244.0
 text = "Great date! When's the wedding?"
 
-[node name="ok" type="Label" parent="." unique_id=773350735]
+[node name="ok" type="Label" parent="CenterContainer/Control" unique_id=773350735]
+unique_name_in_owner = true
 modulate = Color(1, 1, 1, 0.1254902)
 layout_mode = 0
-offset_left = 218.0
-offset_top = 321.0
-offset_right = 990.0
-offset_bottom = 358.0
+offset_left = 239.0
+offset_top = 312.0
+offset_right = 1011.0
+offset_bottom = 349.0
 text = "I think that went okay"
 
-[node name="bad" type="Label" parent="." unique_id=367907134]
+[node name="bad" type="Label" parent="CenterContainer/Control" unique_id=367907134]
+unique_name_in_owner = true
 modulate = Color(1, 1, 1, 0.1254902)
 layout_mode = 0
-offset_left = 213.0
-offset_top = 428.0
-offset_right = 1013.0
-offset_bottom = 465.0
+offset_left = 234.0
+offset_top = 419.0
+offset_right = 1034.0
+offset_bottom = 456.0
 text = "They probably aren't calling back"
 
-[node name="blocked" type="Label" parent="." unique_id=2059320019]
+[node name="blocked" type="Label" parent="CenterContainer/Control" unique_id=2059320019]
+unique_name_in_owner = true
 modulate = Color(1, 1, 1, 0.1254902)
 layout_mode = 0
-offset_left = 217.0
-offset_top = 541.0
-offset_right = 1017.0
-offset_bottom = 578.0
+offset_left = 238.0
+offset_top = 532.0
+offset_right = 1038.0
+offset_bottom = 569.0
 text = "blocked"
 
-[node name="VSlider" type="VSlider" parent="." unique_id=1078471438]
+[node name="VSlider" type="VSlider" parent="CenterContainer/Control" unique_id=1078471438]
+unique_name_in_owner = true
 layout_mode = 0
-offset_left = 131.0
-offset_top = 183.0
-offset_right = 235.0
-offset_bottom = 605.0
+offset_left = 152.0
+offset_top = 174.0
+offset_right = 256.0
+offset_bottom = 596.0
 theme_override_icons/grabber_disabled = SubResource("PlaceholderTexture2D_0eye1")
 theme_override_styles/slider = SubResource("StyleBoxFlat_7hf2c")
 theme_override_styles/grabber_area = SubResource("StyleBoxFlat_44k4e")
@@ -97,11 +114,11 @@ editable = false
 scrollable = false
 tick_count = 5
 
-[node name="Label" type="Label" parent="." unique_id=394564103]
+[node name="Label" type="Label" parent="CenterContainer/Control" unique_id=394564103]
 layout_mode = 0
-offset_left = 370.0
-offset_top = 45.0
-offset_right = 709.0
-offset_bottom = 115.0
+offset_left = 391.0
+offset_top = 36.0
+offset_right = 730.0
+offset_bottom = 106.0
 theme_override_font_sizes/font_size = 60
 text = "results"
